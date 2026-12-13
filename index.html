@@ -5,96 +5,89 @@
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
 		<title>Portal Market</title>
 		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
+html,body,#canvas{margin:0;padding:0;border:0}
+html{background:#071015;overscroll-behavior:none;color-scheme:dark}
+body{overflow:hidden;touch-action:none}
+#canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#canvas:focus{outline:none}
+#orientation{display:none}
+@media (orientation:portrait) and (pointer:coarse){
+ #orientation{display:block;position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;color:#f8edd3;background:#102732e8;font:600 13px system-ui;padding:.55em .9em;border-radius:20px}
 }
+#status{position:fixed;inset:0;z-index:4;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;box-sizing:border-box;padding:max(clamp(20px,4.2vh,46px),env(safe-area-inset-top)) max(clamp(24px,6.6vw,104px),env(safe-area-inset-right)) max(clamp(24px,5vh,55px),env(safe-area-inset-bottom)) max(clamp(24px,6.6vw,104px),env(safe-area-inset-left));color:#d5eee3;font:14px/1.35 system-ui,-apple-system,sans-serif;touch-action:pan-y;
+ background:#081517 radial-gradient(ellipse at 68% 45%,#294949 0,#121e24 38%,#071014 78%)}
+.pm-scene,.pm-shade,.pm-frame{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pm-scene{overflow:hidden;background:radial-gradient(ellipse at 64% 46%,#3e938044,transparent 58%)}
+.pm-scene picture{width:100%;height:100%;display:block}
+.pm-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.89) contrast(1.05);transform:scale(1.01);animation:pm-scene-in 1.1s cubic-bezier(.18,.7,.35,1) both}
+@keyframes pm-scene-in{from{opacity:0;transform:scale(1.038)}to{opacity:1;transform:scale(1.01)}}
+.pm-scene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 65% 47%,#6be4bf29,transparent 34%);mix-blend-mode:screen;animation:pm-halo 4.4s ease-in-out infinite alternate}
+@keyframes pm-halo{from{opacity:.28}to{opacity:.9}}
+.pm-shade{background:linear-gradient(90deg,#03090ee8 0%,#061117b8 24%,#07161728 54%,#060f1677 100%),linear-gradient(180deg,#0710149a,transparent 32%,transparent 57%,#051014aa 100%);box-shadow:inset 0 0 10vmin #050b10a0}
+.pm-frame{inset:12px;border:1px solid #cbdbd017;background:linear-gradient(#b9a47e,#b9a47e) 0 0/19px 1px no-repeat,linear-gradient(#b9a47e,#b9a47e) 0 0/1px 19px no-repeat,linear-gradient(#b9a47e,#b9a47e) 100% 100%/19px 1px no-repeat,linear-gradient(#b9a47e,#b9a47e) 100% 100%/1px 19px no-repeat}
+.pm-top{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:790;letter-spacing:.2em;color:#e3c18d}
+.pm-top strong{display:flex;gap:12px;align-items:center}.pm-top .pm-top-sign{width:17px;height:20px;display:inline-grid;place-items:center;transform:skewY(-7deg);border:1px solid #e3c18d;letter-spacing:0;font:700 8px monospace}
+.pm-top .pm-top-code{color:#daf4e2ad;text-align:right}.pm-main{align-self:center;max-width:100%;width:max-content;margin:-1vh 0 2vh}
+.pm-kicker{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:730;font-size:clamp(9px,1vw,12px);letter-spacing:.21em;color:#edcc98}
+.pm-kicker::before{content:"";height:1px;width:25px;background:#d6aa6a}.pm-brand{margin:0;color:#ffeed6;font-size:clamp(72px,8.5vw,142px);line-height:.83;letter-spacing:-.088em;font-weight:900;text-shadow:0 4px #2c463d,0 8px 34px #060e15bb}
+.pm-brand span{display:block;color:#a6e2d4}
+.pm-foot{align-self:end;width:min(425px,47vw);min-width:235px;position:relative;padding:14px 17px 12px;box-sizing:border-box;background:linear-gradient(108deg,#233a40e8,#0b161deb 57%,#14292fe8);border:1px solid #7d99937a;border-left:3px solid #87c4b4;box-shadow:0 13px 32px #0008,inset 0 1px #eaffee1a;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,0 100%)}
+.pm-console-line{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:#a9c5bc;font:700 9px/1.4 system-ui;letter-spacing:.17em}
+.pm-console-line span:first-child::before{content:"";display:inline-block;width:5px;height:5px;margin:0 9px 1px 0;background:#a5e5ca;box-shadow:0 0 8px #80fbd499}
+.pm-console-line span:last-child{color:#debd88}
+.pm-progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px}
+#status-label{margin:0;color:#f1eee0;font-size:clamp(13px,1.3vw,16px);font-weight:680;line-height:1.28}
+#status-percent{font-family:ui-monospace,monospace;font-size:14px;font-weight:760;color:#ecc78c;white-space:nowrap}
+.pm-meter{position:relative}
+.pm-meter::after{content:"";pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#151e25 0 5%)}
+#status-progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:8px;border:0;background:#354f53;color:#80d2bf;accent-color:#80d2bf}
+#status-progress::-webkit-progress-bar{background:#354f53}
+#status-progress::-webkit-progress-value{background:linear-gradient(90deg,#438e84,#a8f3d9)}
+#status-progress::-moz-progress-bar{background:linear-gradient(90deg,#438e84,#a8f3d9)}
+#status-progress:not([value]){background:linear-gradient(90deg,#354f53 0%,#79c5ae 48%,#354f53 100%);background-size:230% 100%;animation:pm-track 1.8s linear infinite}
+#status-progress:not([value])::-webkit-progress-bar{background:transparent}
+@keyframes pm-track{to{background-position:-230% 0}}
+#status-notice{margin:0 0 12px;color:#ded6c9;font-size:14px;line-height:1.4}
+.pm-retry{appearance:none;border:1px solid #d5b582;border-radius:4px;background:#e6c694;color:#262017;font:750 14px system-ui;padding:9px 14px;cursor:pointer}
+.pm-retry:focus-visible{outline:2px solid #f9f0cf;outline-offset:3px}
+#status [hidden]{display:none}
+#status[data-mode="notice"] .pm-meter{display:none}
+#status[data-mode="notice"] .pm-scene{opacity:.63}
+@media (orientation:portrait){
+ #status{padding:max(26px,env(safe-area-inset-top)) 27px max(31px,env(safe-area-inset-bottom));grid-template-rows:auto 1fr auto}
+ .pm-main{align-self:start;margin:clamp(25px,5.3vh,70px) 0 0}
+ .pm-brand{font-size:clamp(56px,13.2vw,111px)}
+ .pm-kicker{margin:0 0 11px}.pm-foot{width:100%;min-width:0}
+ .pm-scene img{object-position:center 55%}
+ .pm-scene::after{background:radial-gradient(ellipse at 50% 53%,#6be4bf29,transparent 42%)}
+ .pm-shade{background:linear-gradient(180deg,#061016e5 0%,#06101684 25%,#0610160f 45%,#08131524 67%,#061016b8 92%),linear-gradient(90deg,#0611196b,transparent 37%,transparent 69%,#0511156b)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #status{padding:18px 34px 22px}.pm-top{font-size:9px}.pm-brand{font-size:clamp(48px,12.5vh,66px)}.pm-kicker{margin-bottom:8px}.pm-main{margin:0}
+ .pm-foot{padding:10px 13px}.pm-console-line{margin-bottom:4px}.pm-progress-head{margin-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){.pm-scene img,.pm-scene::after,#status-progress:not([value]){animation:none!important}}
 
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
+/* A one-take camera shot; on slow connections keep its matching first frame. */
+.pm-scene video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;filter:saturate(.90) contrast(1.05);opacity:0;transition:opacity .32s ease;transform:scale(1.01)}
+.pm-scene video.pm-playing{opacity:1}
+.pm-shade{background:linear-gradient(90deg,#03090ee8 0%,#061117b8 24%,#0716171b 54%,#060f1653 100%),linear-gradient(180deg,#0710149a,transparent 30%,transparent 55%,#051014bc 100%);box-shadow:inset 0 0 10vmin #050b10a0}
+.pm-main{animation:pm-title-in .95s cubic-bezier(.15,.55,.3,1) both}
+.pm-brand{font-size:clamp(69px,7.8vw,130px);letter-spacing:-.072em}
+.pm-foot{animation:pm-instruments-in .65s .12s cubic-bezier(.15,.6,.35,1) both}
+@keyframes pm-title-in{from{opacity:0;transform:translateX(-11px)}to{opacity:1;transform:none}}
+@keyframes pm-instruments-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+#status.pm-open{pointer-events:none;opacity:0;transition:opacity .20s linear}
+@media (orientation:portrait){
+ .pm-scene video{object-position:center 55%}
+ .pm-brand{font-size:clamp(55px,13vw,101px)}
+ .pm-shade{background:linear-gradient(180deg,#061016e5 0%,#06101684 25%,#0610160f 45%,#08131524 67%,#061016b8 92%),linear-gradient(90deg,#0611196b,transparent 37%,transparent 69%,#0511156b)}
 }
-
-#canvas {
-	display: block;
-}
-
-#canvas:focus {
-	outline: none;
-}
-
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #242424;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		
-html { background:#091219; overscroll-behavior:none; }
-#canvas { touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
-#orientation { display:none; }
-@media (orientation:portrait) and (pointer:coarse) {
- #orientation {display:block;position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;color:#f8edd3;background:#102732e8;font:600 13px system-ui;padding:.55em .9em;border-radius:20px;}
+@media(max-height:500px) and (orientation:landscape){.pm-brand{font-size:clamp(48px,12.5vh,66px)}}
+@media(prefers-reduced-motion:reduce){
+ .pm-main,.pm-foot{animation:none}
+ #status.pm-open{transition:none}
+ .pm-scene video{visibility:hidden}
 }
 </style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -106,16 +99,20 @@ html { background:#091219; overscroll-behavior:none; }
 			Your browser does not support the canvas tag.
 		</canvas>
 
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
+<noscript><style>#status{display:none}</style><p style="color:#efe6d5;font:16px system-ui;padding:20px">Включи JavaScript, чтобы открыть Portal Market.</p></noscript>
 
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
-
+<div id="status" data-mode="progress">
+ <div class="pm-scene" aria-hidden="true"><picture><source media="(prefers-reduced-motion: reduce) and (orientation:portrait)" srcset="portal-still-vertical.webp"><source media="(prefers-reduced-motion: reduce)" srcset="portal-still-horizontal.webp"><source media="(orientation:portrait)" srcset="portal-vertical.webp"><img src="portal-horizontal.webp" width="1000" height="580" fetchpriority="high" alt=""></picture><video id="pm-film" muted playsinline preload="none" aria-hidden="true"></video></div>
+ <div class="pm-shade"></div><div class="pm-frame"></div>
+ <header class="pm-top"><strong><span class="pm-top-sign" aria-hidden="true">07</span> ПОРТОВАЯ, 7</strong><span class="pm-top-code">СЕКТОР 07<br>КОЛЬЦО 01</span></header>
+ <main class="pm-main"><p class="pm-kicker">МАГАЗИН МЕЖДУ МИРАМИ</p><h1 class="pm-brand" aria-label="Portal Market">PORTAL<span>MARKET</span></h1></main>
+ <section class="pm-foot" aria-label="Загрузка игры">
+  <div class="pm-console-line"><span>СТАБИЛИЗАТОР</span><span>ПРОТОКОЛ ЗАПУСКА</span></div>
+  <div class="pm-progress-head"><p id="status-label" role="status">Запускаем портал…</p><span id="status-percent" aria-hidden="true"></span></div>
+  <div class="pm-meter"><progress id="status-progress" aria-label="Загрузка файлов игры"></progress></div>
+  <div id="status-notice" hidden></div><button id="status-retry" class="pm-retry" type="button" hidden>Повторить загрузку</button>
+ </section>
+</div>
 		<aside id="orientation" aria-hidden="true">Для игры поверни экран горизонтально</aside>
 		<script src="portal-loading-2447095a3430fa21.js"></script>
 		<script src="index-touch-ipad.js"></script>
@@ -128,6 +125,19 @@ const engine = new Engine(GODOT_CONFIG);
 	const statusOverlay = document.getElementById('status');
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
+	const stageLabel = document.getElementById('status-label');
+	const percent = document.getElementById('status-percent');
+	const retry = document.getElementById('status-retry');
+	retry.addEventListener('click', () => location.reload());
+	const motion = matchMedia('(prefers-reduced-motion: reduce)');
+	const film = document.getElementById('pm-film');
+	film.muted = true;
+	film.addEventListener('playing', () => film.classList.add('pm-playing'));
+	function startFilm() {
+		if (!film.isConnected || statusMode === 'notice' || motion.matches || navigator.connection?.saveData) return;
+		film.src = matchMedia('(orientation: portrait)').matches ? 'portal-vertical.mp4' : 'portal-horizontal.mp4';
+		film.play().catch(() => { /* Keep the matching still when autoplay is unavailable. */ });
+	}
 
 	let initializing = true;
 	let statusMode = '';
@@ -137,36 +147,33 @@ const engine = new Engine(GODOT_CONFIG);
 			return;
 		}
 		if (mode === 'hidden') {
-			statusOverlay.remove();
 			initializing = false;
+			if (motion.matches) statusOverlay.remove();
+			else {
+				statusOverlay.setAttribute('aria-hidden', 'true');
+				statusOverlay.classList.add('pm-open');
+				setTimeout(() => { film.pause(); film.removeAttribute('src'); film.load(); statusOverlay.remove(); }, 230);
+			}
 			return;
 		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
+		statusOverlay.dataset.mode = mode;
+		const failed = mode === 'notice';
+		statusProgress.hidden = failed;
+		statusNotice.hidden = !failed;
+		retry.hidden = !failed;
+		if (failed) {
+			film.pause();
+			stageLabel.textContent = 'Портал не открылся';
+			percent.textContent = '';
+			retry.focus();
 		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
+		statusMode = mode;
 	}
 
 	function displayFailureNotice(err) {
 		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice('Не удалось запустить игру. Обнови страницу или попробуй актуальную версию Safari.\n' + err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
+		statusNotice.textContent = typeof err === 'string'
+			? err : 'Проверь соединение и попробуй снова.';
 		setStatusMode('notice');
 		initializing = false;
 	}
@@ -203,8 +210,8 @@ const engine = new Engine(GODOT_CONFIG);
 			});
 		} else {
 			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
+			console.error(missing);
+			displayFailureNotice('Для игры нужен браузер с поддержкой WebGL 2. Попробуй актуальный Safari или Chrome.');
 		}
 	} else {
 		if (typeof DecompressionStream !== 'function') {
@@ -212,15 +219,17 @@ const engine = new Engine(GODOT_CONFIG);
 			return;
 		}
 		setStatusMode('progress');
+		requestAnimationFrame(() => requestAnimationFrame(startFilm));
 		engine.startGame({
 			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
+				if (!initializing || !Number.isFinite(current) || !Number.isFinite(total) || total <= 0) return;
+				const received = Math.min(total, Math.max(0, current));
+				const value = Math.floor(100 * received / total);
+				percent.textContent = value + '%';
+				statusProgress.max = total;
+				statusProgress.value = received;
+				const stage = received >= total ? 'Открываем магазин…' : 'Загружаем файлы магазина…';
+				if (stageLabel.textContent !== stage) stageLabel.textContent = stage;
 			},
 		}).then(() => {
 			setStatusMode('hidden');
@@ -230,4 +239,5 @@ const engine = new Engine(GODOT_CONFIG);
 		</script>
 	</body>
 </html>
+
 
