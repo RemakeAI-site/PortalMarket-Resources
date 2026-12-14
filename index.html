@@ -76,6 +76,7 @@ body{overflow:hidden;touch-action:none}
  .pm-main,.pm-foot{animation:none}
  #status.pm-open{transition:none}
 }
+#portal-mouse{position:fixed;z-index:3;left:50%;bottom:clamp(58px,9vh,112px);transform:translateX(-50%);padding:10px 16px;color:#f8edd3;background:#102732f2;border:1px solid #87c4b4;border-radius:4px;box-shadow:0 6px 24px #0009;font:650 14px system-ui;cursor:pointer}
 </style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -101,10 +102,12 @@ body{overflow:hidden;touch-action:none}
  </section>
 </div>
 		<aside id="orientation" aria-hidden="true">Для игры поверни экран горизонтально</aside>
-		<script src="portal-loading-fast-d14e09c23bcbc1ed.js"></script>
-		<script src="index-engine-fast-86dd44b9fb534cfa.js"></script>
+		<button type="button" id="portal-mouse" hidden>Нажми, чтобы вернуть управление камерой</button>
+		<script src="portal-pc-a4ba7197f179e0f0.js"></script>
+		<script src="portal-loading-pc-0ca51812c348b870.js"></script>
+		<script src="index-engine-pc-3a4f5f9a6c4b8780.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":new URLSearchParams(location.search).get("mode")==="survey" ? ["--","--portal-survey"] : [],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":26007676,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":new URLSearchParams(location.search).get("mode")==="survey" ? ["--","--portal-survey"] : [],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":26009706,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
