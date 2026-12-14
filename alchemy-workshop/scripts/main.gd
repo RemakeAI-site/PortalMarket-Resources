@@ -1,0 +1,327 @@
+extends "res://scripts/main_previous.gd"
+
+const STA1 = "res://scripts/store_architecture.gd"
+const STA2 = "res://scripts/store_openings.gd"
+const STA3 = "res://scripts/store_ceiling.gd"
+const STA4 = "res://scripts/store_materials.gd"
+const STA5 = "res://scripts/store_retail.gd"
+const STA6 = "res://scripts/store_warehouse.gd"
+const STA7 = "res://scripts/store_lab.gd"
+const STA8 = "res://scripts/store_city.gd"
+const STA9 = "res://scripts/store_lighting.gd"
+const STA10 = "res://scripts/store_motion.gd"
+const STA11 = "res://scripts/store_performance.gd"
+
+const SHAPED_PERIMETER = "res://scripts/world_perimeter.gd"
+const PORTAL_SIGNATURES = "res://scripts/portal_rig.gd"
+const WORLD_OPACITY = "res://scripts/world_opacity.gd"
+const WORLD_ATMOSPHERE = "res://scripts/world_atmosphere.gd"
+const ORIGINAL_VISUALS = "res://scripts/original_visuals.gd"
+const GLOBAL_RENDER = "res://scripts/global_runtime.gd"
+const GLOBAL_MATERIALS = "res://scripts/global_materials.gd"
+const GLOBAL_LIGHT = "res://scripts/global_lighting.gd"
+const GLOBAL_PERFORMANCE = "res://scripts/global_perf.gd"
+const TRIAD_SCENIC = "res://scripts/scenic_finish.gd"
+const TRIAD_SKY = "res://scripts/triad_sky.gd"
+const NORTH_VISUALS = "res://scripts/north_visuals.gd"
+
+const MATERIALS_ORIGINAL = "res://scripts/materials_original.gd"
+const MATERIALS_NORTH = "res://scripts/materials_north.gd"
+const MATERIALS_FAR = "res://scripts/materials_far.gd"
+
+
+const WORLD_ACTIVITY = "res://scripts/recon_activity.gd"
+const RECON_LAYERS := ["materials","atmosphere","lighting","items","vfx","motion","portals","audio","performance"]
+var recon_activity: Node3D
+
+func prompt_for(key: String) -> String:
+	if key.begins_with("alc:") and playing and s and int(s.world)==1 and _scene_scripts.has("res://scripts/alc_field.gd"):
+		return _scene_scripts["res://scripts/alc_field.gd"].prompt(self,key)
+	if key.begins_with("chr:") and s and int(s.world)==3 and world and world.new_chronos and world.chr_game and world.chr_game.has_method("prompt"):
+		return world.chr_game.prompt(self,key)
+	if key.begins_with("cub:") and s and int(s.world)==2 and world and world.new_cubarium and world.cub_game and world.cub_game.has_method("prompt"):
+		return world.cub_game.prompt(self,key)
+	if key.begins_with("contract:") and is_instance_valid(recon_activity):
+		return recon_activity.prompt(key.get_slice(":",1))
+	return super.prompt_for(key)
+
+func _mount_reconstruction(id: int, q: int) -> void:
+	var path := "res://scripts/recon/land_%d.gd" % id
+	if ResourceLoader.exists(path) and not (id == 1 and world and world.new_lumoria) and not (id == 2 and world and world.new_cubarium) and not (id == 3 and world and world.new_chronos):
+		var style := Node3D.new()
+		style.name = "ReconstructedScenery"
+		level.add_child(style)
+		_scene_script(path).build(style,self,q)
+	var logic := "res://scripts/recon/mech_%d.gd" % id
+	if ResourceLoader.exists(logic):
+		recon_activity = _scene_script(WORLD_ACTIVITY).new()
+		recon_activity.name = "FieldContract"
+		level.add_child(recon_activity)
+		recon_activity.install(self,id,_scene_script(logic))
+	if id == 1 and world and world.new_lumoria:
+		if ResourceLoader.exists("res://scripts/lum_scene.gd"):
+			_scene_script("res://scripts/lum_scene.gd").apply(self,q)
+		if ResourceLoader.exists("res://scripts/alc_scene.gd") and ResourceLoader.exists("res://scripts/alc_field.gd"):
+			_scene_script("res://scripts/alc_field.gd")
+			_scene_script("res://scripts/alc_scene.gd").attach(self,q)
+		return
+	if id==2 and world and world.new_cubarium:
+		_scene_script("res://scripts/cub_scene.gd").apply(self,q)
+		return
+	if id==3 and world and world.new_chronos:
+		_scene_script("res://scripts/chr_scene.gd").apply(self,q)
+		return
+	for layer in RECON_LAYERS:
+		var file := "res://scripts/recon/recon_%s.gd" % layer
+		if ResourceLoader.exists(file):
+			_scene_script(file).apply(self,id,q)
+
+func _adjust_reconstruction(id: int, q: int) -> void:
+	for layer in RECON_LAYERS:
+		var file := "res://scripts/recon/recon_%s.gd" % layer
+		if _scene_scripts.has(file) and _scene_scripts[file].has_method("adjust_quality"):
+			_scene_scripts[file].adjust_quality(self,id,q)
+
+
+func perform_interaction() -> void :
+	if focus.begins_with("alc:") and playing and s and int(s.world)==1 and _scene_scripts.has("res://scripts/alc_field.gd"):
+		_scene_scripts["res://scripts/alc_field.gd"].activate(self,focus)
+		return
+	if focus.begins_with("chr:") and s and int(s.world)==3 and world and world.new_chronos and world.chr_game and world.chr_game.has_method("activate"):
+		world.chr_game.activate(self,focus)
+		return
+	if focus.begins_with("cub:") and s and int(s.world)==2 and world and world.new_cubarium and world.cub_game and world.cub_game.has_method("activate"):
+		world.cub_game.activate(self,focus)
+		return
+	if focus.begins_with("contract:") and is_instance_valid(recon_activity):
+		recon_activity.activate(focus.get_slice(":",1))
+		return
+	if focus == "rack:3" and g.flag("signal") and not g.flag("moved"):
+		g.mark("moved")
+		var rack = g.shelf(3)
+		if rack != null:
+			rack.p.x = -1.56
+		tasks.refresh()
+
+
+		sound.play("door")
+		save_game()
+		return
+	super.perform_interaction()
+
+func load_level() -> void :
+	if int(s.world) == 0 and g.flag("moved"):
+		var rack = g.shelf(3)
+		if rack != null:
+			rack.p.x = -1.56
+	var id: int = int(s.world)
+	if id > 0 and _scene_script(SHAPED_PERIMETER).OUTLINES.has(id):
+		var spot: Vector3 = s.pos
+		if not _scene_script(SHAPED_PERIMETER).safe_spawn(id, Vector2(spot.x, spot.z)):
+			s.pos = Vector3(0, 0.68, 9.34)
+	_scene_script(PORTAL_SIGNATURES).current_world = id
+	super.load_level()
+	recon_activity = null
+	if id == 1 and world and world.new_lumoria:
+		_mount_reconstruction(1,int(g.settings.quality))
+		return
+	if id == 2 and world and world.new_cubarium:
+		_mount_reconstruction(2,int(g.settings.quality))
+		return
+	if id==3 and world and world.new_chronos:
+		_mount_reconstruction(3,int(g.settings.quality))
+		return
+	if id == 0 and is_instance_valid(level) and shop:
+		_scene_script(STA1).apply(self, level, shop, int(g.settings.quality))
+		_scene_script(STA2).apply(self, level, shop, int(g.settings.quality))
+		_scene_script(STA3).apply(self, level, shop, int(g.settings.quality))
+		_scene_script(STA4).apply(self, level, shop, int(g.settings.quality))
+		_scene_script(STA5).apply(self, level, shop, int(g.settings.quality))
+		_scene_script(STA6).apply(self, level, shop, int(g.settings.quality))
+		_scene_script(STA7).apply(self, level, shop, int(g.settings.quality))
+		_scene_script(STA8).apply(self, level, shop, int(g.settings.quality))
+	_scene_script(GLOBAL_PERFORMANCE).apply(self, id)
+	if id == 0: _scene_script(GLOBAL_LIGHT).apply(self, id, int(g.settings.quality))
+	if id == 0 and is_instance_valid(level) and shop:
+		_scene_script(STA9).apply(self, level, shop, int(g.settings.quality))
+		_scene_script(STA10).apply(self, level, shop, int(g.settings.quality))
+		_scene_script(STA11).apply(self, level, shop, int(g.settings.quality))
+	if id > 0:
+		var q: = int(g.settings.quality)
+		level.set_meta("world_opacity", _scene_script(WORLD_OPACITY).inspect(level, id))
+		_scene_script(WORLD_ATMOSPHERE).apply(level, env, id, q)
+		if id <= 3: _scene_script(ORIGINAL_VISUALS).apply(level, id, q)
+		if id in [5, 6, 7]: _scene_script(NORTH_VISUALS).apply(level, id, q)
+
+		if id <= 3: _scene_script(MATERIALS_ORIGINAL).apply(level, id)
+		elif id <= 7: _scene_script(MATERIALS_NORTH).apply(level, id)
+		else: _scene_script(MATERIALS_FAR).apply(level, id)
+		_scene_script(MATERIALS_FAR).adjust_quality(level, id, q)
+		_scene_script(TRIAD_SCENIC).apply(level, id, q)
+		_scene_script(GLOBAL_MATERIALS).apply(level, id, q)
+		_scene_script(GLOBAL_RENDER).mount(level, id, q)
+		_scene_script(TRIAD_SKY).install(self, id)
+		_scene_script(GLOBAL_LIGHT).apply(self, id, int(g.settings.quality))
+		_mount_reconstruction(id,q)
+
+func apply_settings():
+	super.apply_settings()
+	if is_instance_valid(level) and s and int(s.world) == 0: _scene_script(GLOBAL_LIGHT).apply(self, 0, int(g.settings.quality))
+	if is_instance_valid(level) and s and int(s.world) == 0 and shop:
+		_scene_script(STA9).apply(self, level, shop, int(g.settings.quality))
+	if is_instance_valid(level) and s and int(s.world) > 0:
+		var id: = int(s.world)
+		if id == 1 and world and world.new_lumoria:
+			if _scene_scripts.has("res://scripts/lum_scene.gd"): _scene_script("res://scripts/lum_scene.gd").adjust(self,int(g.settings.quality))
+			if _scene_scripts.has("res://scripts/alc_scene.gd"): _scene_scripts["res://scripts/alc_scene.gd"].quality(self,int(g.settings.quality))
+			return
+		if id==2 and world and world.new_cubarium:
+			if _scene_scripts.has("res://scripts/cub_scene.gd"): _scene_script("res://scripts/cub_scene.gd").adjust(self,int(g.settings.quality))
+			return
+		if id==3 and world and world.new_chronos:
+			if _scene_scripts.has("res://scripts/chr_scene.gd"):_scene_script("res://scripts/chr_scene.gd").adjust(self,int(g.settings.quality))
+			return
+		_scene_script(WORLD_ATMOSPHERE).apply(level, env, id, int(g.settings.quality))
+		if id <= 3: _scene_script(ORIGINAL_VISUALS).apply(level, id, int(g.settings.quality))
+		_scene_script(NORTH_VISUALS).adjust_quality(level, id, int(g.settings.quality))
+		_scene_script(MATERIALS_FAR).adjust_quality(level, id, int(g.settings.quality))
+		_scene_script(TRIAD_SCENIC).adjust_quality(level, id, int(g.settings.quality))
+		_scene_script(GLOBAL_MATERIALS).apply(level, id, int(g.settings.quality))
+		_scene_script(TRIAD_SKY).install(self, id)
+		_scene_script(GLOBAL_LIGHT).apply(self, id, int(g.settings.quality))
+		_adjust_reconstruction(id, int(g.settings.quality))
+
+const PORTAL_IN: = 0.145
+const PORTAL_OUT: = 0.195
+const PORTAL_LABEL_DELAY: = 0.3
+var portal_sequence: = 0
+var portal_waiting: = false
+var prefetch_candidate: = -1
+var prefetch_candidate_since: = 0
+var expedition_poll: = 0.0
+var allow_background_worlds: = true
+
+func _ready():
+	if OS.has_feature("web"):
+		allow_background_worlds = not bool(JavaScriptBridge.eval("Boolean(navigator.connection && (navigator.connection.saveData || /^(slow-)?2g$/.test(navigator.connection.effectiveType)))"))
+	super._ready()
+
+func prefetch_near_portal():
+	if not allow_background_worlds or not shop or not (g.flag("moved") or s.door or Save.survey_mode()): return
+
+	var pos: = Vector2(player.position.x, player.position.z)
+	var cam_vec: Vector3 = - cam.global_basis.z
+	var facing: = Vector2(cam_vec.x, cam_vec.z).normalized()
+	var best: = -1
+	var score: = 1000000.0
+	var opened: = 0
+	for i in s.gates.size():
+		if s.gates[i] > 0: opened += 1
+	for i in s.gates.size():
+		if not s.gates[i] or web_packs.ready(i + 1): continue
+		var delta: Vector2 = shop.portal_position(i) - pos
+		var distance: = delta.length()
+		var look_dot: = facing.dot(delta.normalized())
+		var range_m: = 6.7 if i == 0 and opened == 1 else 4.7
+		if distance > range_m or (distance > 3.05 and look_dot < 0.36): continue
+		var candidate_score: = distance - 1.45 * look_dot
+		if focus == "gate:%d" % i: candidate_score -= 2.5
+		if candidate_score < score:
+			score = candidate_score
+			best = i + 1
+	if best < 0 and is_instance_valid(shop.expedition_terminal):
+		var spot: Vector3 = shop.expedition_terminal.global_position
+		var direction: = Vector2(spot.x, spot.z) - pos
+		if direction.length() < 4.25 and facing.dot(direction.normalized()) > 0.38:
+			best = next_open_expedition()
+	if best != prefetch_candidate:
+		prefetch_candidate = best
+		prefetch_candidate_since = Time.get_ticks_msec()
+	if best > 0 and Time.get_ticks_msec() - prefetch_candidate_since >= 165:
+		web_packs.prefetch(best)
+
+func next_open_expedition() -> int:
+	var upcoming: int = EXP.next_world(g)
+	if upcoming and EXP.gate_level(s, upcoming) and not web_packs.ready(upcoming): return upcoming
+	for id in EXP.EXTRA:
+		if EXP.gate_level(s, id) and not web_packs.ready(id): return id
+	return -1
+
+func _process(dt):
+	super._process(dt)
+	if playing and not switching and s and int(s.world)==1 and is_instance_valid(level) and ui.page in ["","alchemy"] and _scene_scripts.has("res://scripts/alc_scene.gd"):
+		_scene_scripts["res://scripts/alc_scene.gd"].step(self,dt)
+	if playing and not switching and ui.page.is_empty() and is_instance_valid(recon_activity):
+		recon_activity.refresh()
+	if not OS.has_feature("web") or not allow_background_worlds or not playing or switching or not shop: return
+	if ui.page != "expeditions":
+		expedition_poll = 0.0
+		return
+	expedition_poll -= dt
+	if expedition_poll > 0.0: return
+	expedition_poll = 0.75
+
+	for id in EXP.EXTRA:
+		if web_packs.pending.has(id): return
+	var id: = next_open_expedition()
+	if id > 0: web_packs.prefetch(id)
+
+func show_slow_portal(sequence: int, dest: int) -> void :
+	await get_tree().create_timer(PORTAL_LABEL_DELAY).timeout
+	if sequence != portal_sequence or not portal_waiting or not switching: return
+	portal_loading.text = "Открываем портал: " + str(g.worlds[dest].name) + "…"
+	portal_loading.show()
+
+func travel(dest):
+	if switching or not EXP.accept_world(dest) or int(s.world) == dest: return
+	if dest > 0:
+		if not EXP.gate_level(s, dest): return
+		if EXP.energy(s, dest) < 20: return toast("Стабилизатор заряжается")
+	switching = true
+	portal_sequence += 1
+	prefetch_candidate = -1
+	portal_loading.hide()
+	ui.veil.color = Color("101b26").lerp(Color(g.worlds[dest].accent), 0.17)
+	ui.veil.color.a = 0.0
+	_scene_script(PORTAL_SIGNATURES).bind_veil(ui.veil, int(dest) if dest > 0 else int(s.world))
+	ui.veil.show()
+	var seal: = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	seal.tween_property(ui.veil, "color:a", 1.0, PORTAL_IN)
+	portal_waiting = not web_packs.ready(dest)
+	if portal_waiting: show_slow_portal(portal_sequence, dest)
+
+	var success: bool = await web_packs.ensure(dest)
+	portal_waiting = false
+	if seal.is_running(): await seal.finished
+	portal_loading.hide()
+	if not success:
+		await reveal_portal()
+		switching = false
+		toast("Не удалось загрузить мир. Проверьте сеть и попробуйте ещё раз.")
+		return
+	if dest > 0 and not Save.survey_mode(): EXP.use_energy(s, dest, 20)
+	sound.play("portal")
+	ui.close()
+	s.world = dest
+	if dest > 0:
+		if not s.visits.has(dest): s.visits.append(dest)
+		s.pos = Vector3(0, 0.68, 9.34)
+		s.rot = Vector2(0, -0.116)
+	else:
+		s.pos = Vector3(-1.88, 0.12, -6.32)
+		s.rot = Vector2(PI, -0.1)
+		s.door = true
+	load_level()
+
+	if DisplayServer.get_name() != "headless": await get_tree().process_frame
+	await reveal_portal()
+	switching = false
+	save_game()
+	toast(g.worlds[dest].name + "   /   " + ("Портал позади вас" if dest else "Товар можно выставить прямо из рюкзака"))
+
+func reveal_portal() -> void :
+	var fade: = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	fade.tween_property(ui.veil, "color:a", 0.0, PORTAL_OUT)
+	await fade.finished
+	ui.veil.hide()
+	ui.veil.material = null
