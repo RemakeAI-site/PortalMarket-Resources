@@ -1,0 +1,237 @@
+extends "res://scripts/main_previous.gd"
+
+const STA1 = preload("res://scripts/store_architecture.gd")
+const STA2 = preload("res://scripts/store_openings.gd")
+const STA3 = preload("res://scripts/store_ceiling.gd")
+const STA4 = preload("res://scripts/store_materials.gd")
+const STA5 = preload("res://scripts/store_retail.gd")
+const STA6 = preload("res://scripts/store_warehouse.gd")
+const STA7 = preload("res://scripts/store_lab.gd")
+const STA8 = preload("res://scripts/store_city.gd")
+const STA9 = preload("res://scripts/store_lighting.gd")
+const STA10 = preload("res://scripts/store_motion.gd")
+const STA11 = preload("res://scripts/store_performance.gd")
+
+const SHAPED_PERIMETER = preload("res://scripts/world_perimeter.gd")
+const PORTAL_SIGNATURES = preload("res://scripts/portal_rig.gd")
+const WORLD_OPACITY = preload("res://scripts/world_opacity.gd")
+const WORLD_ATMOSPHERE = preload("res://scripts/world_atmosphere.gd")
+const ORIGINAL_VISUALS = preload("res://scripts/original_visuals.gd")
+const GLOBAL_RENDER = preload("res://scripts/global_runtime.gd")
+const GLOBAL_MATERIALS = preload("res://scripts/global_materials.gd")
+const GLOBAL_LIGHT = preload("res://scripts/global_lighting.gd")
+const GLOBAL_PERFORMANCE = preload("res://scripts/global_perf.gd")
+const TRIAD_SCENIC = preload("res://scripts/scenic_finish.gd")
+const TRIAD_SKY = preload("res://scripts/triad_sky.gd")
+const NORTH_VISUALS = preload("res://scripts/north_visuals.gd")
+
+const MATERIALS_ORIGINAL = preload("res://scripts/materials_original.gd")
+const MATERIALS_NORTH = preload("res://scripts/materials_north.gd")
+const MATERIALS_FAR = preload("res://scripts/materials_far.gd")
+
+
+func perform_interaction() -> void :
+	if focus == "rack:3" and g.flag("signal") and not g.flag("moved"):
+		g.mark("moved")
+		var rack = g.shelf(3)
+		if rack != null:
+			rack.p.x = -1.56
+		tasks.refresh()
+
+
+		sound.play("door")
+		save_game()
+		return
+	super.perform_interaction()
+
+func load_level() -> void :
+	if int(s.world) == 0 and g.flag("moved"):
+		var rack = g.shelf(3)
+		if rack != null:
+			rack.p.x = -1.56
+	var id: int = int(s.world)
+	if SHAPED_PERIMETER.OUTLINES.has(id):
+		var spot: Vector3 = s.pos
+		if not SHAPED_PERIMETER.safe_spawn(id, Vector2(spot.x, spot.z)):
+			s.pos = Vector3(0, 0.68, 9.34)
+	PORTAL_SIGNATURES.current_world = id
+	super.load_level()
+	if id == 0 and is_instance_valid(level) and shop:
+		STA1.apply(self, level, shop, int(g.settings.quality))
+		STA2.apply(self, level, shop, int(g.settings.quality))
+		STA3.apply(self, level, shop, int(g.settings.quality))
+		STA4.apply(self, level, shop, int(g.settings.quality))
+		STA5.apply(self, level, shop, int(g.settings.quality))
+		STA6.apply(self, level, shop, int(g.settings.quality))
+		STA7.apply(self, level, shop, int(g.settings.quality))
+		STA8.apply(self, level, shop, int(g.settings.quality))
+	GLOBAL_PERFORMANCE.apply(self, id)
+	if id == 0: GLOBAL_LIGHT.apply(self, id, int(g.settings.quality))
+	if id == 0 and is_instance_valid(level) and shop:
+		STA9.apply(self, level, shop, int(g.settings.quality))
+		STA10.apply(self, level, shop, int(g.settings.quality))
+		STA11.apply(self, level, shop, int(g.settings.quality))
+	if id > 0:
+		var q: = int(g.settings.quality)
+		level.set_meta("world_opacity", WORLD_OPACITY.inspect(level, id))
+		WORLD_ATMOSPHERE.apply(level, env, id, q)
+		if id <= 3: ORIGINAL_VISUALS.apply(level, id, q)
+		if id in [5, 6, 7]: NORTH_VISUALS.apply(level, id, q)
+
+		if id <= 3: MATERIALS_ORIGINAL.apply(level, id)
+		elif id <= 7: MATERIALS_NORTH.apply(level, id)
+		else: MATERIALS_FAR.apply(level, id)
+		MATERIALS_FAR.adjust_quality(level, id, q)
+		TRIAD_SCENIC.apply(level, id, q)
+		GLOBAL_MATERIALS.apply(level, id, q)
+		GLOBAL_RENDER.mount(level, id, q)
+		TRIAD_SKY.install(self, id)
+		GLOBAL_LIGHT.apply(self, id, int(g.settings.quality))
+
+func apply_settings():
+	super.apply_settings()
+	if is_instance_valid(level) and s and int(s.world) == 0: GLOBAL_LIGHT.apply(self, 0, int(g.settings.quality))
+	if is_instance_valid(level) and s and int(s.world) == 0 and shop:
+		STA9.apply(self, level, shop, int(g.settings.quality))
+	if is_instance_valid(level) and s and int(s.world) > 0:
+		var id: = int(s.world)
+		WORLD_ATMOSPHERE.apply(level, env, id, int(g.settings.quality))
+		if id <= 3: ORIGINAL_VISUALS.apply(level, id, int(g.settings.quality))
+		NORTH_VISUALS.adjust_quality(level, id, int(g.settings.quality))
+		MATERIALS_FAR.adjust_quality(level, id, int(g.settings.quality))
+		TRIAD_SCENIC.adjust_quality(level, id, int(g.settings.quality))
+		GLOBAL_MATERIALS.apply(level, id, int(g.settings.quality))
+		TRIAD_SKY.install(self, id)
+		GLOBAL_LIGHT.apply(self, id, int(g.settings.quality))
+
+
+const PORTAL_IN: = 0.145
+const PORTAL_OUT: = 0.195
+const PORTAL_LABEL_DELAY: = 0.3
+var portal_sequence: = 0
+var portal_waiting: = false
+var prefetch_candidate: = -1
+var prefetch_candidate_since: = 0
+var expedition_poll: = 0.0
+var allow_background_worlds: = true
+
+func _ready():
+	if OS.has_feature("web"):
+		allow_background_worlds = not bool(JavaScriptBridge.eval("Boolean(navigator.connection && (navigator.connection.saveData || /^(slow-)?2g$/.test(navigator.connection.effectiveType)))"))
+	super._ready()
+
+func prefetch_near_portal():
+	if not allow_background_worlds or not shop or not (g.flag("moved") or s.door or Save.survey_mode()): return
+
+	var pos: = Vector2(player.position.x, player.position.z)
+	var cam_vec: Vector3 = - cam.global_basis.z
+	var facing: = Vector2(cam_vec.x, cam_vec.z).normalized()
+	var best: = -1
+	var score: = 1000000.0
+	var opened: = 0
+	for i in s.gates.size():
+		if s.gates[i] > 0: opened += 1
+	for i in s.gates.size():
+		if not s.gates[i] or web_packs.ready(i + 1): continue
+		var delta: Vector2 = shop.portal_position(i) - pos
+		var distance: = delta.length()
+		var look_dot: = facing.dot(delta.normalized())
+		var range_m: = 6.7 if i == 0 and opened == 1 else 4.7
+		if distance > range_m or (distance > 3.05 and look_dot < 0.36): continue
+		var candidate_score: = distance - 1.45 * look_dot
+		if focus == "gate:%d" % i: candidate_score -= 2.5
+		if candidate_score < score:
+			score = candidate_score
+			best = i + 1
+	if best < 0 and is_instance_valid(shop.expedition_terminal):
+		var spot: Vector3 = shop.expedition_terminal.global_position
+		var direction: = Vector2(spot.x, spot.z) - pos
+		if direction.length() < 4.25 and facing.dot(direction.normalized()) > 0.38:
+			best = next_open_expedition()
+	if best != prefetch_candidate:
+		prefetch_candidate = best
+		prefetch_candidate_since = Time.get_ticks_msec()
+	if best > 0 and Time.get_ticks_msec() - prefetch_candidate_since >= 165:
+		web_packs.prefetch(best)
+
+func next_open_expedition() -> int:
+	var upcoming: int = EXP.next_world(g)
+	if upcoming and EXP.gate_level(s, upcoming) and not web_packs.ready(upcoming): return upcoming
+	for id in EXP.EXTRA:
+		if EXP.gate_level(s, id) and not web_packs.ready(id): return id
+	return -1
+
+func _process(dt):
+	super._process(dt)
+	if not OS.has_feature("web") or not allow_background_worlds or not playing or switching or not shop: return
+	if ui.page != "expeditions":
+		expedition_poll = 0.0
+		return
+	expedition_poll -= dt
+	if expedition_poll > 0.0: return
+	expedition_poll = 0.75
+
+	for id in EXP.EXTRA:
+		if web_packs.pending.has(id): return
+	var id: = next_open_expedition()
+	if id > 0: web_packs.prefetch(id)
+
+func show_slow_portal(sequence: int, dest: int) -> void :
+	await get_tree().create_timer(PORTAL_LABEL_DELAY).timeout
+	if sequence != portal_sequence or not portal_waiting or not switching: return
+	portal_loading.text = "Открываем портал: " + str(g.worlds[dest].name) + "…"
+	portal_loading.show()
+
+func travel(dest):
+	if switching or not EXP.accept_world(dest) or int(s.world) == dest: return
+	if dest > 0:
+		if not EXP.gate_level(s, dest): return
+		if EXP.energy(s, dest) < 20: return toast("Стабилизатор заряжается")
+	switching = true
+	portal_sequence += 1
+	prefetch_candidate = -1
+	portal_loading.hide()
+	ui.veil.color = Color("101b26").lerp(Color(g.worlds[dest].accent), 0.17)
+	ui.veil.color.a = 0.0
+	PORTAL_SIGNATURES.bind_veil(ui.veil, int(dest) if dest > 0 else int(s.world))
+	ui.veil.show()
+	var seal: = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	seal.tween_property(ui.veil, "color:a", 1.0, PORTAL_IN)
+	portal_waiting = not web_packs.ready(dest)
+	if portal_waiting: show_slow_portal(portal_sequence, dest)
+
+	var success: bool = await web_packs.ensure(dest)
+	portal_waiting = false
+	if seal.is_running(): await seal.finished
+	portal_loading.hide()
+	if not success:
+		await reveal_portal()
+		switching = false
+		toast("Не удалось загрузить мир. Проверьте сеть и попробуйте ещё раз.")
+		return
+	if dest > 0 and not Save.survey_mode(): EXP.use_energy(s, dest, 20)
+	sound.play("portal")
+	ui.close()
+	s.world = dest
+	if dest > 0:
+		if not s.visits.has(dest): s.visits.append(dest)
+		s.pos = Vector3(0, 0.68, 9.34)
+		s.rot = Vector2(0, -0.116)
+	else:
+		s.pos = Vector3(-1.88, 0.12, -6.32)
+		s.rot = Vector2(PI, -0.1)
+		s.door = true
+	load_level()
+
+	if DisplayServer.get_name() != "headless": await get_tree().process_frame
+	await reveal_portal()
+	switching = false
+	save_game()
+	toast(g.worlds[dest].name + "   /   " + ("Портал позади вас" if dest else "Товар можно выставить прямо из рюкзака"))
+
+func reveal_portal() -> void :
+	var fade: = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	fade.tween_property(ui.veil, "color:a", 0.0, PORTAL_OUT)
+	await fade.finished
+	ui.veil.hide()
+	ui.veil.material = null
