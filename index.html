@@ -12,70 +12,82 @@ body{overflow:hidden;touch-action:none}
 #canvas:focus{outline:none}
 #orientation{display:none}
 @media (orientation:portrait) and (pointer:coarse){
- #orientation{display:block;position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;color:#f8edd3;background:#102732e8;font:600 13px system-ui;padding:.55em .9em;border-radius:20px}
+ html[data-portal-stage=playing] #orientation{display:block;position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;color:#f8edd3;background:#102732e8;font:600 13px system-ui;padding:.55em .9em;border-radius:20px}
 }
-#status{position:fixed;inset:0;z-index:4;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;box-sizing:border-box;padding:max(clamp(20px,4.2vh,46px),env(safe-area-inset-top)) max(clamp(24px,6.6vw,104px),env(safe-area-inset-right)) max(clamp(24px,5vh,55px),env(safe-area-inset-bottom)) max(clamp(24px,6.6vw,104px),env(safe-area-inset-left));color:#d5eee3;font:14px/1.35 system-ui,-apple-system,sans-serif;touch-action:pan-y;
- background:#081517 radial-gradient(ellipse at 68% 45%,#294949 0,#121e24 38%,#071014 78%)}
-.pm-scene,.pm-shade,.pm-frame{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.pm-scene{overflow:hidden;background:radial-gradient(ellipse at 64% 46%,#3e938044,transparent 58%)}
-.pm-scene picture{width:100%;height:100%;display:block}
-.pm-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;}
-.pm-shade{background:linear-gradient(90deg,#03090ee8 0%,#061117b8 24%,#07161728 54%,#060f1677 100%),linear-gradient(180deg,#0710149a,transparent 32%,transparent 57%,#051014aa 100%);box-shadow:inset 0 0 10vmin #050b10a0}
-.pm-frame{inset:12px;border:1px solid #cbdbd017;background:linear-gradient(#b9a47e,#b9a47e) 0 0/19px 1px no-repeat,linear-gradient(#b9a47e,#b9a47e) 0 0/1px 19px no-repeat,linear-gradient(#b9a47e,#b9a47e) 100% 100%/19px 1px no-repeat,linear-gradient(#b9a47e,#b9a47e) 100% 100%/1px 19px no-repeat}
-.pm-top{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:790;letter-spacing:.2em;color:#e3c18d}
-.pm-top strong{display:flex;gap:12px;align-items:center}.pm-top .pm-top-sign{width:17px;height:20px;display:inline-grid;place-items:center;transform:skewY(-7deg);border:1px solid #e3c18d;letter-spacing:0;font:700 8px monospace}
-.pm-top .pm-top-code{color:#daf4e2ad;text-align:right}.pm-main{align-self:center;max-width:100%;width:max-content;margin:-1vh 0 2vh}
-.pm-kicker{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:730;font-size:clamp(9px,1vw,12px);letter-spacing:.21em;color:#edcc98}
-.pm-kicker::before{content:"";height:1px;width:25px;background:#d6aa6a}.pm-brand{margin:0;color:#ffeed6;font-size:clamp(72px,8.5vw,142px);line-height:.83;letter-spacing:-.088em;font-weight:900;text-shadow:0 4px #2c463d,0 8px 34px #060e15bb}
-.pm-brand span{display:block;color:#a6e2d4}
-.pm-foot{align-self:end;width:min(425px,47vw);min-width:235px;position:relative;padding:14px 17px 12px;box-sizing:border-box;background:linear-gradient(108deg,#233a40e8,#0b161deb 57%,#14292fe8);border:1px solid #7d99937a;border-left:3px solid #87c4b4;box-shadow:0 13px 32px #0008,inset 0 1px #eaffee1a;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,0 100%)}
-.pm-console-line{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:#a9c5bc;font:700 9px/1.4 system-ui;letter-spacing:.17em}
-.pm-console-line span:first-child::before{content:"";display:inline-block;width:5px;height:5px;margin:0 9px 1px 0;background:#a5e5ca;box-shadow:0 0 8px #80fbd499}
-.pm-console-line span:last-child{color:#debd88}
-.pm-progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px}
-#status-label{margin:0;color:#f1eee0;font-size:clamp(13px,1.3vw,16px);font-weight:680;line-height:1.28}
-#status-percent{font-family:ui-monospace,monospace;font-size:14px;font-weight:760;color:#ecc78c;white-space:nowrap}
-.pm-meter{position:relative}
-.pm-meter::after{content:"";pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#151e25 0 5%)}
-#status-progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:8px;border:0;background:#354f53;color:#80d2bf;accent-color:#80d2bf}
-#status-progress::-webkit-progress-bar{background:#354f53}
-#status-progress::-webkit-progress-value{background:linear-gradient(90deg,#438e84,#a8f3d9)}
-#status-progress::-moz-progress-bar{background:linear-gradient(90deg,#438e84,#a8f3d9)}
-#status-progress:not([value]){background:linear-gradient(90deg,#354f53 0%,#79c5ae 48%,#354f53 100%);}
-#status-progress:not([value])::-webkit-progress-bar{background:transparent}
-#status-notice{margin:0 0 12px;color:#ded6c9;font-size:14px;line-height:1.4}
-.pm-retry{appearance:none;border:1px solid #d5b582;border-radius:4px;background:#e6c694;color:#262017;font:750 14px system-ui;padding:9px 14px;cursor:pointer}
-.pm-retry:focus-visible{outline:2px solid #f9f0cf;outline-offset:3px}
-#status [hidden]{display:none}
-#status[data-mode="notice"] .pm-meter{display:none}
-#status[data-mode="notice"] .pm-scene{opacity:.63}
+#status{position:fixed;inset:0;z-index:4;isolation:isolate;display:grid;align-items:center;overflow:hidden;box-sizing:border-box;
+ padding:max(14px,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(8vw,env(safe-area-inset-left));
+ color:#fff0d7;font:15px/1.35 system-ui,-apple-system,sans-serif;touch-action:pan-y;
+ background:radial-gradient(ellipse at 73% 47%,#193649 0%,#101b25 35%,transparent 67%),radial-gradient(ellipse at 18% 44%,#28221f,#0c1016 46%,#070a0f 82%)}
+.pm-scene,.pm-scene:after{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.pm-scene:after{content:"";z-index:1;background:linear-gradient(90deg,#090e1580,transparent 58%),linear-gradient(0deg,#070b10e6,transparent 16%,transparent 80%,#09101a80)}
+.pm-window{position:absolute;display:block;width:min(64vw,104vh);height:auto;overflow:visible;left:calc(72% - min(32vw,52vh));top:calc(51% - min(32vw,52vh))}
+.pm-main{width:min(35vw,76vh,690px);line-height:1.35;min-width:0}
+.pm-brand{margin:0 auto;width:100%}
+.pm-brand svg{display:block;width:100%;height:auto}
+.pm-kicker{display:flex;align-items:center;justify-content:center;gap:1em;font-size:clamp(10px,1vw,17px);font-weight:550;letter-spacing:.22em;text-transform:uppercase;text-align:center;color:#ecd1aa;margin:2.5vh 0 0}
+.pm-kicker:before,.pm-kicker:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#a77b51)}
+.pm-kicker:after{transform:scaleX(-1)}
+.pm-foot{margin:clamp(26px,10vh,116px) auto 0;width:90%;max-width:510px}
+.pm-progress-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+#status-label{margin:0;color:#e5e9e9;font-size:clamp(13px,1.22vw,19px);font-weight:500;overflow-wrap:anywhere}
+#status-percent{font-variant-numeric:tabular-nums;font-weight:600;color:#a4e9ed;white-space:nowrap;letter-spacing:.05em}
+.pm-meter{overflow:hidden;background:#34434c;height:4px;border-radius:4px}
+#status-progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:100%;border:0;background:transparent;color:#a4e9ed;accent-color:#a4e9ed}
+#status-progress::-webkit-progress-bar{background:transparent}
+#status-progress::-webkit-progress-value{background:linear-gradient(90deg,#dba568,#ffdb9c,#a4e9ed);border-radius:4px}
+#status-progress::-moz-progress-bar{background:linear-gradient(90deg,#dba568,#ffdb9c,#a4e9ed);border-radius:4px}
+#status-progress:not([value]){background:linear-gradient(90deg,transparent 31%,#a4e9ed 50%,transparent 69%)}
+#status [hidden],#status[data-mode="notice"] .pm-meter{display:none}
+#status[data-mode="notice"] .pm-foot{margin-top:5vh}
+#status[data-mode="notice"] #status-label{color:#ffdaa2;font-weight:680}
+#status-notice{margin:0 0 16px;max-height:21vh;overflow-y:auto;overflow-wrap:anywhere;color:#f2eee7;font-size:clamp(13px,1.1vw,17px);line-height:1.45}
+.pm-retry{appearance:none;min-height:44px;border:1px solid #ffdcaa;border-radius:4px;background:#e6bc84;color:#211910;padding:10px 18px;font:650 14px/1.25 system-ui;cursor:pointer}
+.pm-retry:hover{background:#ffdfae}
+.pm-retry:focus-visible{outline:2px solid #a4e9ed;outline-offset:4px}
+#status.pm-open{pointer-events:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .pm-distance{animation:pm-deep 10s ease-in-out infinite alternate}
+ .pm-dust{animation:pm-drift 6s ease-in-out infinite alternate}
+ #status-progress:not([value]){animation:pm-seek 1.8s ease-in-out infinite alternate}
+ #status.pm-open{transition:opacity .18s ease-out}
+}
+@keyframes pm-deep{to{transform:translate(-5px,4px)}}
+@keyframes pm-drift{from{transform:translate(-4px,9px);opacity:.7}to{transform:translate(5px,-12px)}}
+@keyframes pm-seek{from{transform:translateX(-42%)}to{transform:translateX(42%)}}
 @media (orientation:portrait){
- #status{padding:max(26px,env(safe-area-inset-top)) 27px max(31px,env(safe-area-inset-bottom));grid-template-rows:auto 1fr auto}
- .pm-main{align-self:start;margin:clamp(25px,5.3vh,70px) 0 0}
- .pm-brand{font-size:clamp(56px,13.2vw,111px)}
- .pm-kicker{margin:0 0 11px}.pm-foot{width:100%;min-width:0}
- .pm-scene img{object-position:center 55%}
- .pm-shade{background:linear-gradient(180deg,#061016e5 0%,#06101684 25%,#0610160f 45%,#08131524 67%,#061016b8 92%),linear-gradient(90deg,#0611196b,transparent 37%,transparent 69%,#0511156b)}
+ #status{padding:max(6vh,env(safe-area-inset-top)) max(7vw,env(safe-area-inset-right)) max(7vh,env(safe-area-inset-bottom)) max(7vw,env(safe-area-inset-left));
+ background:radial-gradient(ellipse at 50% 52%,#1d3948,#101b25 52%,#090f16 80%)}
+ .pm-scene:after{background:linear-gradient(0deg,#080e14 6%,transparent 24%,transparent 63%,#080e14 78%)}
+ .pm-window{left:calc(50% - min(58vw,34.5vh));top:calc(55% - min(58vw,34.5vh));width:min(116vw,69vh)}
+ .pm-main{display:flex;height:100%;width:100%;align-items:center;flex-direction:column}
+ .pm-brand{width:min(76vw,41vh)}
+ .pm-kicker{font-size:clamp(9px,1.5vh,16px);letter-spacing:.18em;margin-top:1.7vh}
+ .pm-foot{width:100%;margin-top:auto}
+ #status[data-mode="notice"] .pm-foot{margin-top:auto}
+ #status[data-mode="notice"] .pm-scene{opacity:.09}
 }
-@media(max-height:500px) and (orientation:landscape){
- #status{padding:18px 34px 22px}.pm-top{font-size:9px}.pm-brand{font-size:clamp(48px,12.5vh,66px)}.pm-kicker{margin-bottom:8px}.pm-main{margin:0}
- .pm-foot{padding:10px 13px}.pm-console-line{margin-bottom:4px}.pm-progress-head{margin-bottom:6px}
-}
+@media(max-height:500px){
+ .pm-foot{width:100%}
+ .pm-kicker{letter-spacing:.15em;font-size:9px}
+ .pm-progress-head{margin-bottom:7px}
+ #status[data-mode="notice"] .pm-kicker{display:none}
+ #status[data-mode="notice"] .pm-main{min-width:min(42vw,295px)}
+ #status[data-mode="notice"] #status-notice{margin:0 0 10px;line-height:1.35;max-height:24vh}
+ #status[data-mode="notice"] .pm-foot{margin-top:3vh}
+ #status[data-mode="notice"] .pm-brand{max-width:42vh}
+ #status[data-mode="notice"] .pm-main{justify-content:center}
 
-.pm-shade{background:linear-gradient(90deg,#03090ee8 0%,#061117b8 24%,#0716171b 54%,#060f1653 100%),linear-gradient(180deg,#0710149a,transparent 30%,transparent 55%,#051014bc 100%);box-shadow:inset 0 0 10vmin #050b10a0}
-.pm-main{}
-.pm-brand{font-size:clamp(69px,7.8vw,130px);letter-spacing:-.072em}
-.pm-foot{}
-#status.pm-open{pointer-events:none;opacity:0;transition:opacity .20s linear}
-@media (orientation:portrait){
- .pm-brand{font-size:clamp(55px,13vw,101px)}
- .pm-shade{background:linear-gradient(180deg,#061016e5 0%,#06101684 25%,#0610160f 45%,#08131524 67%,#061016b8 92%),linear-gradient(90deg,#0611196b,transparent 37%,transparent 69%,#0511156b)}
+ #status-percent{font-size:13px}
 }
-@media(max-height:500px) and (orientation:landscape){.pm-brand{font-size:clamp(48px,12.5vh,66px)}}
-@media(prefers-reduced-motion:reduce){
- .pm-main,.pm-foot{animation:none}
- #status.pm-open{transition:none}
+@media(max-height:300px),(max-width:500px) and (orientation:landscape){
+ .pm-main{width:100%}
+ .pm-scene{opacity:.14}
+ .pm-foot,.pm-brand{width:80%;max-width:390px}
+ .pm-brand{max-width:32vh}
+ .pm-kicker{display:none}
+ #status[data-mode="notice"] .pm-brand{display:none}
 }
+@media(max-height:415px) and (orientation:portrait){.pm-kicker{display:none}}
 #portal-mouse{position:fixed;z-index:3;left:50%;bottom:clamp(58px,9vh,112px);transform:translateX(-50%);padding:10px 16px;color:#f8edd3;background:#102732f2;border:1px solid #87c4b4;border-radius:4px;box-shadow:0 6px 24px #0009;font:650 14px system-ui;cursor:pointer}
 </style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -90,138 +102,283 @@ body{overflow:hidden;touch-action:none}
 <noscript><style>#status{display:none}</style><p style="color:#efe6d5;font:16px system-ui;padding:20px">Включи JavaScript, чтобы открыть Portal Market.</p></noscript>
 
 <div id="status" data-mode="progress">
- <div class="pm-scene" aria-hidden="true"><picture><source media="(orientation:portrait)" srcset="portal-still-vertical.webp"><img src="portal-still-horizontal.webp" width="1000" height="580" fetchpriority="high" alt=""></picture></div>
- <div class="pm-shade"></div><div class="pm-frame"></div>
- <header class="pm-top"><strong><span class="pm-top-sign" aria-hidden="true">07</span> ПОРТОВАЯ, 7</strong><span class="pm-top-code">СЕКТОР 07<br>КОЛЬЦО 01</span></header>
- <main class="pm-main"><p class="pm-kicker">МАГАЗИН МЕЖДУ МИРАМИ</p><h1 class="pm-brand" aria-label="Portal Market">PORTAL<span>MARKET</span></h1></main>
- <section class="pm-foot" aria-label="Загрузка игры">
-  <div class="pm-console-line"><span>СТАБИЛИЗАТОР</span><span>ПРОТОКОЛ ЗАПУСКА</span></div>
-  <div class="pm-progress-head"><p id="status-label" role="status">Запускаем портал…</p><span id="status-percent" aria-hidden="true"></span></div>
-  <div class="pm-meter"><progress id="status-progress" aria-label="Загрузка файлов игры"></progress></div>
-  <div id="status-notice" hidden></div><button id="status-retry" class="pm-retry" type="button" hidden>Повторить загрузку</button>
- </section>
+ <div class="pm-scene" aria-hidden="true">
+  <svg class="pm-window" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" focusable="false">
+   <defs>
+    <linearGradient id="pm-brass" x2=".28" y2="1">
+     <stop stop-color="#775338"/><stop offset=".18" stop-color="#ffe2a4"/><stop offset=".41" stop-color="#9f6946"/><stop offset=".58" stop-color="#f8cb88"/><stop offset=".83" stop-color="#634635"/><stop offset="1" stop-color="#eab877"/>
+    </linearGradient>
+    <linearGradient id="pm-sky" x2=".18" y2="1">
+     <stop stop-color="#071424"/><stop offset=".28" stop-color="#145778"/><stop offset=".54" stop-color="#60bdce"/><stop offset=".72" stop-color="#d2f3df"/><stop offset="1" stop-color="#18425a"/>
+    </linearGradient>
+    <linearGradient id="pm-veil" x2=".32" y2="1">
+     <stop stop-color="#46fbce" stop-opacity="0"/><stop offset="1" stop-color="#68ffe8" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="pm-deep" x2="0" y2="1"><stop stop-color="#173a4d"/><stop offset="1" stop-color="#061421"/></linearGradient>
+    <linearGradient id="pm-light" x2="0" y2="1"><stop stop-color="#83f5fb"/><stop offset="1" stop-color="#7ebec9" stop-opacity="0"/></linearGradient>
+    <radialGradient id="pm-haze"><stop stop-color="#a1ffff"/><stop offset="1" stop-color="#5aebff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pm-fire"><stop stop-color="#ffecb3"/><stop offset=".18" stop-color="#ffc067" stop-opacity=".85"/><stop offset="1" stop-color="#f78234" stop-opacity="0"/></radialGradient>
+    <path id="pm-arch" d="M215 641V321a185 185 0 0 1 370 0v320"/>
+    <clipPath id="pm-view"><use href="#pm-arch"/></clipPath>
+    <path id="pm-spark" d="m0-16 2.4 13L11 0 2.4 3 0 16-2.4 3-11 0-2.4-3Z"/>
+    <path id="pm-pine" d="M0 0-5 23-2 22-10 42-5 39-16 62-7 58-19 79H19L8 59 15 62 6 39 10 42 3 22 5 23Z"/>
+    <g id="pm-pavilion">
+     <path fill="#18374a" d="M-18 0v-36h36V0M-22-35Q-8-45 0-69q8 24 22 34"/>
+     <path fill="#6996a0" d="M-23-35Q-8-45 0-69l-6 34"/>
+     <path stroke="#f8cb88" d="M0-78v12m-21 31h42"/>
+     <path stroke="#ffd99e" stroke-width="3" stroke-dasharray="3 4" d="M-15-26h31m-31 6h31"/>
+    </g>
+    <g id="pm-lamp">
+     <path stroke="#976447" d="M0-370V-43"/>
+     <circle r="121" fill="url(#pm-fire)" opacity=".37"/>
+     <path fill="#342e29" stroke="url(#pm-brass)" stroke-width="2" d="M0-43-15-22v43L0 41l15-20v-43Z"/>
+     <path fill="#ffe5aa" d="M0-33-10-19v37L0 32l10-14v-37Z"/>
+     <path stroke="#895235" fill="none" stroke-width="2" d="M-14-20h28m-28 39h28M-4-20v40M4-20v40"/>
+     <circle r="51" fill="url(#pm-fire)" opacity=".84"/>
+    </g>
+    <g id="pm-jamb" fill="url(#pm-brass)">
+     <path fill="#111c24" stroke="url(#pm-brass)" d="M148 641V329h27v312ZM155 620V345h13v275Z"/>
+     <path d="M155 345h3v262h-3zm12 0h1v262h-1zm26-27h5v297h-5z"/>
+     <path d="M133 637v-13h6v-10h8v-9h54v10h6v10h4v12zm8-321v-9h67v9h-5v10h-56v-10Z"/>
+     <path stroke="#392c23" stroke-width="6" d="M140 628h70m-67-11h61m-62-304h66"/>
+     <path fill="none" stroke="#dcac6f" d="m176 337-7 35 7 28 7-28Z"/>
+     <use href="#pm-lamp" x="100" y="338"/>
+    </g>
+   </defs>
+   <circle cx="400" cy="369" r="385" fill="url(#pm-haze)" opacity=".13"/>
+   <g fill="none" stroke="url(#pm-brass)">
+    <path opacity=".36" d="M79 627V317a321 321 0 1 1 642 0v310M111 625V320a289 289 0 1 1 578 0v305"/>
+    <path d="M147 626V321a253 253 0 1 1 506 0v305" opacity=".66"/>
+    <use href="#pm-arch" stroke="#091117" stroke-width="76"/>
+    <use href="#pm-arch" stroke-width="67"/>
+    <use href="#pm-arch" stroke="#13242c" stroke-width="62"/>
+    <use href="#pm-arch" stroke-width="40"/>
+    <use href="#pm-arch" stroke="#0a1823" stroke-width="31"/>
+    <use href="#pm-arch" stroke="#456775" stroke-width="13"/>
+   </g>
+   <g clip-path="url(#pm-view)">
+    <path fill="url(#pm-sky)" d="M210 130h380v515H210z"/>
+    <circle cx="441" cy="333" r="197" fill="url(#pm-haze)" opacity=".55"/>
+    <g class="pm-distance">
+     <path fill="url(#pm-veil)" d="M216 254C320 94 405 263 555 117l52 74C447 329 370 183 206 341ZM298 264C400 181 453 324 587 211v36C440 363 429 212 298 264Z"/>
+     <path stroke="#8ce5e8" fill="none" opacity=".42" d="M206 341C370 183 447 329 607 191"/>
+     <circle cx="444" cy="338" r="78" fill="#e1fff9"/>
+     <circle cx="444" cy="338" r="88" opacity=".48" fill="none" stroke="#e1fff9"/>
+     <path d="M235 340q67-22 135-12l40-5-40 9h-19l-66 10m129 18 98-18 67-22h-20l-75 21" fill="#d2faff" opacity=".5"/>
+     <path fill="#65a7b3" d="m180 490 99-139 11 17 20-20 38 55 31-37 47 42 16-8 71-71 16 13 40-48 59 107v116H180Z"/>
+     <path fill="#d7f0e2" d="m310 348 33 49-18-14-1 7-8-17-21 9zm203-19 15 14-13-3-7 21-1-12-27 18zm56-35-8 35-6-4-28 24Z"/>
+     <path fill="#307692" d="m161 452 80-113 58 99 30-10 64 58 37-41 61-28 39-40 15 11 43-53 40 170H160Z"/>
+     <path fill="#9ad8dc" d="m530 377-16 33-9-3-30 20Zm-289-38 27 47-19-18 1 8-11-14-11 17Z"/>
+     <path fill="#c6f7e5" opacity=".6" d="m169 425 96 10 83 21 117-6 60-24 87-7-84 34 71-6-85 21-166 15-149-31Z"/>
+    </g>
+    <path fill="url(#pm-deep)" d="m178 378 68 39 23 43 90 45 13 38 34-33 42-18 78-48 100-78v300H185Z"/>
+    <path fill="#255670" d="m205 385 65 65 4 25 77 17 10 41-69-30-10-25-63-25Zm396 23-68 53-48 21-4 14-50 24 56-3 78-46Z"/>
+    <path fill="#498091" d="m335 493 64 42 74-44-35 45 4 25-32 31-22-3-24-51Z"/>
+    <g transform="translate(386 472)">
+     <path fill="#112d40" d="m-84-5 40-12 63 8 52-2-29 21-12 33-9-16-19 58-18-50-11 3-14-19Z"/>
+     <path fill="#285976" d="m-80-5 37 15 27 25-11 3-14-19-18-8ZM2 85l4-77L-8-3l29 30Z"/>
+     <use href="#pm-pavilion" transform="translate(16 -10) scale(1.48 2.13)"/>
+     <circle cx="16" cy="-107" r="10" stroke="#ecc78e" stroke-width="2" fill="#0b1c2a"/>
+     <use href="#pm-spark" transform="translate(16 -107) scale(.5)" fill="#a4e9ed"/>
+     <use href="#pm-pavilion" transform="translate(-19 -13) scale(.8 1.24)"/>
+     <use href="#pm-pavilion" transform="translate(42 -9) scale(.63 1.05)"/>
+     <use href="#pm-pavilion" transform="translate(-51 -9) scale(.65)"/>
+     <use href="#pm-pavilion" transform="translate(0 1) scale(1.19 .82)"/>
+     <path fill="none" stroke="#eed597" stroke-width="3" d="M-85-5q73 13 157-6"/>
+     <path fill="none" stroke="#ffe2a6" stroke-dasharray="2 6" d="M-68 1q50 11 124-3"/>
+     <circle cy="-13" r="31" fill="url(#pm-fire)" opacity=".76"/>
+     <path fill="#fff1bc" d="M-5-2v-8a5 5 0 0 1 10 0v8Z"/>
+     <path d="M-43 26l6 11-2 12-10-16Zm68 17 7 9-5 8-4-10Zm-45 21 3 6-4 18-3-18Z" fill="#245371"/>
+     <path d="M-53 2v73m8-62v44M37 0v74m5-75v61" stroke="url(#pm-light)" stroke-width="2"/>
+    </g>
+    <g fill="#0b2130">
+     <use href="#pm-pine" transform="translate(236 343) scale(2.1 3.2)"/><use href="#pm-pine" transform="translate(267 394) scale(1.3 2)"/>
+     <use href="#pm-pine" transform="translate(300 473) scale(.85)"/><use href="#pm-pine" transform="translate(543 401) scale(1.7 2)"/>
+     <use href="#pm-pine" transform="translate(508 461) scale(1.2)"/><use href="#pm-pine" transform="translate(573 340) scale(2.3 3.2)"/>
+     <path d="M202 505 364 568l25 42 37-34 132-69 45-60v215H196Z"/>
+    </g>
+    <path fill="#345968" d="m366 640 14-24 26-9 12-36-17 20-29 12-70 37Z"/>
+    <path fill="#8ad2d8" d="M366 638l13-21 27-9 12-37-15 33-35 12-27 22Z"/>
+    <path fill="#173448" d="M216 535l106 51 24 23-85-31-45 2Zm366-19-74 26-74 61 48-18 25-2 22-24 55-16Z"/>
+    <g class="pm-dust" fill="#dcfff8">
+     <use href="#pm-spark" transform="translate(341 252) scale(.62)"/><use href="#pm-spark" transform="translate(481 233) scale(.43)"/><use href="#pm-spark" transform="translate(282 306) scale(.33)"/>
+     <path fill="none" stroke="#ffc37b" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 19 0 24 .1 43" d="M493 610l-24-36 55-49 32 19-44 56-96 30 25-92-118 38-41-62-49 9 23 68 72 8 41-53"/>
+     <path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 26 0 44 .1 73" d="m277 301 89-99 139 83 44-27-86-44-151 29 92-77 115 131-213 12 30-77 145-18"/>
+    </g>
+   </g>
+   <g fill="none">
+    <use href="#pm-arch" stroke="#91efff" stroke-opacity=".27" stroke-width="10"/>
+    <use href="#pm-arch" stroke="#d7ffff" stroke-width="2"/>
+    <path stroke="url(#pm-brass)" stroke-width="8" stroke-dasharray="1 9" d="M168 321a232 232 0 1 1 464 0"/>
+   </g>
+   <use href="#pm-jamb"/><use href="#pm-jamb" transform="translate(800) scale(-1 1)"/>
+   <path d="m400 47 32 41-32 64-32-64Z" fill="#132632" stroke="url(#pm-brass)" stroke-width="3"/>
+   <use href="#pm-spark" fill="#ffda94" transform="translate(400 93) scale(1.72 1.97)"/>
+   <ellipse cx="400" cy="653" rx="283" ry="38" fill="url(#pm-haze)" opacity=".28"/>
+   <path d="M131 638h538l56 57H75Z" fill="#0a151d"/>
+   <path fill="none" stroke="url(#pm-brass)" stroke-width="3" d="M133 638h534m-547 14h560m-580 17h600m-621 21h642"/>
+   <path fill="url(#pm-light)" opacity=".56" d="M218 638h367l113 186H98Z"/>
+   <path stroke="#07111b" stroke-width="7" d="M133 646h534m-548 16h560m-580 19h600m-626 16h652"/>
+   <path d="M216 638h369" stroke="#c6ffff" stroke-width="3"/>
+  </svg>
+ </div>
+ <main class="pm-main">
+  <h1 class="pm-brand" aria-label="Portal Market"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 818 294"><g fill-rule="evenodd" transform="translate(2 5)"><g fill="#fff0d7"><path transform="translate(0 0)" d="M0 0H57C93 0 111 14 111 40S92 82 56 82H38V120C38 133 40 136 59 136V140H0V136C15 136 18 133 18 120V20C18 8 15 4 0 4ZM38 6V76H55C80 76 89 62 89 40C89 18 79 6 55 6Z"/><path transform="translate(128 0)" d="M66 -3C104 -3 132 26 132 70S104 143 66 143S0 114 0 70S28 -3 66 -3ZM66 3C37 3 22 28 22 70S37 137 66 137S110 112 110 70S95 3 66 3Z"/><path transform="translate(284 0)" d="M0 0H58C95 0 111 15 111 37C111 57 98 68 75 74L111 122C118 132 125 136 134 136V140H101L55 77H38V120C38 133 40 136 56 136V140H0V136C15 136 18 133 18 120V20C18 8 15 4 0 4ZM38 6V71H50C76 71 89 59 89 38S77 6 54 6Z"/><path transform="translate(428 0)" d="M3 0H122L125 36H120C116 12 110 7 92 7H73V118C73 133 76 136 94 136V140H31V136C49 136 52 133 52 118V7H33C15 7 9 12 5 36H0Z"/><path transform="translate(542 0)" d="M70 -3H75L126 119C132 133 134 135 145 136V140H91V136C102 135 108 134 103 121L92 94H39L29 119C24 132 27 135 44 136V140H0V136C11 135 15 132 22 116ZM42 87H89L66 30Z"/><path transform="translate(700 0)" d="M0 0H59V4C41 4 38 7 38 21V121C38 131 40 133 52 133H65C89 133 97 128 108 102H113L103 140H0V136C15 136 18 133 18 120V20C18 8 15 4 0 4Z"/></g><path fill="#a4e9ed" d="M194 29C197 61 199 65 224 70C199 74 197 79 194 111C191 79 189 74 164 70C189 65 191 61 194 29Z"/><path fill="#e6bc84" d="M128 85C116 94 109 103 113 108C123 125 276 52 275 35C274 29 260 30 252 32L250 29C269 25 276 27 279 32C290 55 124 136 109 111C104 103 113 92 127 82Z"/><g transform="translate(0 169) scale(.836)" fill="#e6bc84"><path transform="translate(0 0)" d="M0 0H39L84 108L127 0H164V4C149 4 146 7 146 21V119C146 133 149 136 164 136V140H107V136C123 136 126 133 126 119V20L77 142H74L25 25V116C25 132 28 136 45 136V140H0V136C15 136 18 132 18 116V21C18 8 15 4 0 4Z"/><path transform="translate(188 0)" d="M70 -3H75L126 119C132 133 134 135 145 136V140H91V136C102 135 108 134 103 121L92 94H39L29 119C24 132 27 135 44 136V140H0V136C11 135 15 132 22 116ZM42 87H89L66 30Z"/><path transform="translate(364 0)" d="M0 0H58C95 0 111 15 111 37C111 57 98 68 75 74L111 122C118 132 125 136 134 136V140H101L55 77H38V120C38 133 40 136 56 136V140H0V136C15 136 18 133 18 120V20C18 8 15 4 0 4ZM38 6V71H50C76 71 89 59 89 38S77 6 54 6Z"/><path transform="translate(530 0)" d="M0 0H57V4C41 4 38 7 38 21V75L93 20C105 8 104 5 87 4V0H137V4C125 5 119 6 104 21L60 65L119 123C129 133 134 135 145 136V140H108L46 77L38 85V119C38 133 41 136 57 136V140H0V136C15 136 18 133 18 119V21C18 8 15 4 0 4Z"/><path transform="translate(703 0)" d="M0 0H104L106 33H101C97 12 92 7 74 7H38V64H67C82 64 84 60 87 43H91V93H87C84 75 82 71 67 71H38V121C38 131 40 133 52 133H71C90 133 99 128 109 105H114L104 140H0V136C15 136 18 133 18 120V20C18 8 15 4 0 4Z"/><path transform="translate(847 0)" d="M3 0H122L125 36H120C116 12 110 7 92 7H73V118C73 133 76 136 94 136V140H31V136C49 136 52 133 52 118V7H33C15 7 9 12 5 36H0Z"/></g></g></svg></h1>
+  <p class="pm-kicker">Магазин между мирами</p>
+  <section class="pm-foot" aria-label="Загрузка игры">
+   <div class="pm-progress-head"><p id="status-label" role="status">Запускаем портал…</p><span id="status-percent" aria-hidden="true"></span></div>
+   <div class="pm-meter"><progress id="status-progress" aria-label="Загрузка файлов игры"></progress></div>
+   <div id="status-notice" role="alert" hidden></div>
+   <button id="status-retry" class="pm-retry" type="button" hidden>Повторить загрузку</button>
+  </section>
+ </main>
 </div>
 		<aside id="orientation" aria-hidden="true">Для игры поверни экран горизонтально</aside>
 		<button type="button" id="portal-mouse" hidden>Нажми, чтобы вернуть управление камерой</button>
 		<script src="portal-pc-a4ba7197f179e0f0.js"></script>
-		<script src="portal-loading-store-d142d718047a3df2.js"></script>
-		<script src="index-engine-pc-3a4f5f9a6c4b8780.js"></script>
+		<script src="portal-loading-launch-8bf55792f7a1084d.js"></script>
+		<script src="index-engine-launch-9fe07317bcef1965.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":new URLSearchParams(location.search).get("mode")==="survey" ? ["--","--portal-survey"] : [],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27124528,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {
+  args: new URLSearchParams(location.search).get("mode")==="survey" ? ["--","--portal-survey"] : [],
+  canvasResizePolicy: 2, emscriptenPoolSize: 8, executable: "index", experimentalVK: false,
+  fileSizes: {"index.pck":20305312,"index.wasm":39514754},
+  focusCanvas: true, gdextensionLibs: [], godotPoolSize: 4
+};
 const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
+let engine;
 (function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-	const stageLabel = document.getElementById('status-label');
-	const percent = document.getElementById('status-percent');
-	const retry = document.getElementById('status-retry');
-	retry.addEventListener('click', () => location.reload());
-	const motion = matchMedia('(prefers-reduced-motion: reduce)');
-	let frame = 0, pendingProgress = null, lastShown = -1;
+  const overlay = document.getElementById("status");
+  const progress = document.getElementById("status-progress");
+  const notice = document.getElementById("status-notice");
+  const label = document.getElementById("status-label");
+  const percent = document.getElementById("status-percent");
+  const retry = document.getElementById("status-retry");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  retry.addEventListener("click", () => location.reload());
+  let phase = "loading", unsubscribe, bootTimer, progressFrame, latest;
+  const setLabel = (t) => { if (label.textContent !== t) label.textContent = t; };
+  function fail(message, error) {
+    if (phase !== "loading") return;
+    phase = "failed";
+    clearTimeout(bootTimer);
+    unsubscribe?.();
+    cancelAnimationFrame(progressFrame || 0);
+    if (error) console.error(error);
+    overlay.dataset.mode = "notice";
+    progress.hidden = true;
+    notice.hidden = false;
+    retry.hidden = false;
+    percent.textContent = "";
+    setLabel("Портал не открылся");
+    notice.textContent = message;
+    retry.focus();
+  }
+  function finish() {
+    if (phase !== "loading") return;
+    phase = "menu";
+    clearTimeout(bootTimer);
+    unsubscribe?.();
+    cancelAnimationFrame(progressFrame || 0);
+    performance.mark("pm-menu-rendered");
+    document.documentElement.dataset.portalStage = "menu";
+    if (motion.matches) overlay.remove();
+    else {
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.classList.add("pm-open");
+      setTimeout(() => overlay.remove(), 220);
+    }
+  }
+  function drawProgress() {
+    progressFrame = 0;
+    if (phase !== "loading" || !latest) return;
+    const {loaded, total, verified, retrying} = latest;
+    if (total > 0 && verified >= total) {
+      progress.removeAttribute("value");
+      percent.textContent = "";
+      setLabel("Открываем меню…");
+      return;
+    }
+    const measurable = Number.isFinite(total) && total > 0 && loaded > 0;
+    if (measurable) {
+      const shown = Math.min(99, Math.floor(100 * loaded / total));
+      progress.max = 100;
+      progress.value = shown;
+      percent.textContent = shown + "%";
+    } else {
+      progress.removeAttribute("value");
+      percent.textContent = "";
+    }
+    setLabel(retrying > 0 ? "Повторяем загрузку файла…" : "Загружаем файлы игры…");
+  }
+  window.addEventListener("pm:menu-ready", () => {
+    if (phase === "menu") document.documentElement.dataset.portalStage = "menu";
+    else finish();
+  });
+  window.addEventListener("pm:play-ready", () => {
+    performance.mark("pm-play-rendered");
+    document.documentElement.dataset.portalStage = "playing";
+  });
+  document.documentElement.dataset.portalStage = "loading";
+  function paintOnce() {
+    // Don't wait for frames in background tabs. This is a render opportunity,
+    // not an intro timer; slow or throttled rAF never prevents initialization.
+    if (document.hidden || typeof requestAnimationFrame !== "function") return Promise.resolve();
+    return new Promise((resolve) => {
+      let raf1, raf2;
+      const timer = setTimeout(done, 120);
+      function done() {
+        clearTimeout(timer);
+        cancelAnimationFrame(raf1);
+        cancelAnimationFrame(raf2);
+        resolve();
+      }
+      raf1 = requestAnimationFrame(() => { raf2 = requestAnimationFrame(done); });
+    });
+  }
+  function boot() {
+    try {
+      if (typeof Engine !== "function" || !window.portalLoading) {
+        fail("Не удалось получить файлы запуска. Проверь соединение и попробуй ещё раз.");
+        return;
+      }
+      if (Engine.getMissingFeatures({threads: GODOT_THREADS_ENABLED}).length) {
+        fail("Для игры нужен WebGL 2. Проверь аппаратное ускорение или открой игру в актуальном Safari или Chrome.");
+        return;
+      }
+      if (typeof DecompressionStream !== "function") {
+        fail("Браузер не умеет распаковывать файлы игры. Обнови Safari или Chrome.");
+        return;
+      }
+      GODOT_CONFIG.fileSizes["index.pck"] = window.portalLoading.packSize || GODOT_CONFIG.fileSizes["index.pck"];
+      engine = new Engine(GODOT_CONFIG);
+      unsubscribe = window.portalLoading.watch((data) => {
+        latest = data;
+        if (!progressFrame) progressFrame = requestAnimationFrame(drawProgress);
+      });
+      // startGame calls this only after the WASM and pack are ready. Give the
+      // real phase change one paint before Godot initializes on the same thread.
+      const start = engine.start.bind(engine);
+      engine.start = (...args) => {
+        progress.removeAttribute("value");
+        percent.textContent = "";
+        setLabel("Открываем меню…");
+        return paintOnce().then(() => start(...args));
+      };
+      engine.startGame().then(() => {
+        if (phase !== "loading") return;
+        performance.mark("pm-engine-started");
+        if (window.__pmMenuReady) { finish(); return; }
+        // A loaded runtime with no rendered menu should never leave a permanent overlay.
+        bootTimer = setTimeout(() => fail("Движок загрузился, но не смог открыть меню. Попробуй ещё раз."), 45000);
+      }, (e) => fail(window.portalLoading.error || "Проверь соединение и попробуй снова.", e));
+    } catch (e) {
+      fail("Не удалось запустить игру в этом браузере. Попробуй обновить страницу.", e);
+    }
+  }
+  // Rasterize the inline artwork before probing the GPU.
+  paintOnce().then(boot);
 
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			initializing = false;
-			if (motion.matches) statusOverlay.remove();
-			else {
-				statusOverlay.setAttribute('aria-hidden', 'true');
-				statusOverlay.classList.add('pm-open');
-				setTimeout(() => { statusOverlay.remove(); }, 230);
-			}
-			return;
-		}
-		statusOverlay.dataset.mode = mode;
-		const failed = mode === 'notice';
-		statusProgress.hidden = failed;
-		statusNotice.hidden = !failed;
-		retry.hidden = !failed;
-		if (failed) {
-			stageLabel.textContent = 'Портал не открылся';
-			percent.textContent = '';
-			retry.focus();
-		}
-		statusMode = mode;
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		statusNotice.textContent = typeof err === 'string'
-			? err : 'Проверь соединение и попробуй снова.';
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			console.error(missing);
-			displayFailureNotice('Для игры нужен браузер с поддержкой WebGL 2. Попробуй актуальный Safari или Chrome.');
-		}
-	} else {
-		if (typeof DecompressionStream !== 'function') {
-			displayFailureNotice('Обнови Safari или открой игру в актуальном браузере.');
-			return;
-		}
-		setStatusMode('progress');
-		
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (!initializing || !Number.isFinite(current) || !Number.isFinite(total) || total <= 0) return;
-				pendingProgress = Math.max(lastShown, Math.floor(100 * Math.min(total, Math.max(0, current)) / total));
-				if (frame || pendingProgress === lastShown) return;
-				frame = requestAnimationFrame(() => {
-					frame = 0;
-					if (!initializing || pendingProgress === lastShown) return;
-					lastShown = pendingProgress;
-					statusProgress.max = 100;
-					statusProgress.value = lastShown;
-					percent.textContent = lastShown < 100 ? lastShown + '%' : '';
-					const stage = lastShown === 100 ? 'Открываем магазин…' : 'Загружаем файлы магазина…';
-					if (stageLabel.textContent !== stage) stageLabel.textContent = stage;
-				});
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
 }());
 		</script>
 	</body>
