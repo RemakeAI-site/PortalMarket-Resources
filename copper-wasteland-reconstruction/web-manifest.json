@@ -1,0 +1,87 @@
+{
+  "version": "2.10.0",
+  "baseline": "12ab939dc7e3be1ac28a76e91c62b541307dffcd",
+  "world_id": 6,
+  "fixture": false,
+  "files": {
+    "index.html": "61e9d3945579e64a83196b07eb2e3f671df955445b65cb02e2e860327f618017",
+    "pm210-both-patch-07a2685472cb61cb.bin": "07a2685472cb61cb30fca482e69f31e79ffc8f3e79eb118978fd2288badf84d6",
+    "pm210-copper-0c5c02caf9b181e4.bin": "0c5c02caf9b181e4fe6e544cb7413d09c4a432956fd7d05b6639a785fe798de8",
+    "pm210-copper-0dff6a24af7e0f7e.bin": "0dff6a24af7e0f7e4c05c6f7b3226921dbb8e9a7569d830e895b6b308cfd1fd3",
+    "pm210-copper-1350bc0486897e9d.bin": "1350bc0486897e9dd83d18a6c3ff7cd1acfe8e51efd1936df23107555bec3684",
+    "pm210-copper-251c074373c1a390.bin": "251c074373c1a390521804afbddbe643acce8d15ce6f7fa0264713ff4cf129fa",
+    "pm210-copper-2de3c519922f680e.bin": "2de3c519922f680e71e4b47d7740931802cea2acf27c0deaba34e52889c7dbe6",
+    "pm210-copper-3102b570b1b1f108.bin": "3102b570b1b1f108804170fc5e2a28463a0b2768d165866b6b13f96d929fcdbb",
+    "pm210-copper-50a93211859cb866.bin": "50a93211859cb866bc26eaa15942989555c2868438d0e2bc28f7b087fb9fc99d",
+    "pm210-copper-6bc7144aab56ca14.bin": "6bc7144aab56ca14458a1ec24c74c02e73f2e0b2a5c4756cdb99537f80f99535",
+    "pm210-copper-938115d1d54ca114.bin": "938115d1d54ca1149d3cd61f9eec833c2e63805ede07ef78455ab4c7fe58dcf8",
+    "pm210-copper-cc56c488a131f1b2.bin": "cc56c488a131f1b2126c0da4bb673189738f1cc3fd33ad2faeefa2eddbbdf823",
+    "pm210-copper-d99feb03cdc545e0.bin": "d99feb03cdc545e081494f27c58088ac160b8221a51ab35b39c527a8fed90992",
+    "pm210-copper-d9b35ab698325bfa.bin": "d9b35ab698325bfa043fe1a6bdff5637dcb69aa7b9440cf706b7bd159e2fcfc4",
+    "pm210-copper-f3179d669dc72c9b.bin": "f3179d669dc72c9b728b250710d4cfe5d69ce632e041e0105d21f0adce902362",
+    "pm210-copper-f8547a45f32ca5fc.bin": "f8547a45f32ca5fcad21f0882421deaafea5f0e27bebcd2d93d3bce2f45ab38f",
+    "pm210-copper-fc5d47a111e8f7e9.bin": "fc5d47a111e8f7e97898fc6378fd8d1fa3d40dc175a88a3ab7ac6113410c813b",
+    "pm210-etc2-patch-45a56ff08525739c.bin": "45a56ff08525739c8a9eb093c2868b5f3b54a14d585c4f0b09a1d8bdf72f6762",
+    "pm210-s3tc-patch-ed36552cb6f4cc44.bin": "ed36552cb6f4cc447538266310489365a125f8b4df10f353aa8eb45843a85501",
+    "portal-loading-copper-c63f3d6e4bf2931f.js": "c63f3d6e4bf2931f0db4eb5152e3d5934880248ad6911c7b11ad0725fe223e39"
+  },
+  "startup_compressed": {
+    "both": {
+      "before": 22927913,
+      "after": 22985342,
+      "new_patch_only": 57429
+    },
+    "s3tc": {
+      "before": 18394245,
+      "after": 18451152,
+      "new_patch_only": 56907
+    },
+    "etc2": {
+      "before": 17945551,
+      "after": 18002451,
+      "new_patch_only": 56900
+    }
+  },
+  "world_before_compressed": 46213,
+  "world_after_compressed": 8108442,
+  "world_pck_sha256": "be911d80d1045ae92683d5b44778a959c02484cdcf6b88b3a61cfeb2e5d4c03f",
+  "profiles": {
+    "both": {
+      "files": [
+        "alc28-app-both",
+        "common",
+        "s3tc",
+        "etc2",
+        "alc28-index-both",
+        "frozen29-patch-both",
+        "copper210-patch-both"
+      ],
+      "size": 21188096,
+      "directory": 21154240
+    },
+    "s3tc": {
+      "files": [
+        "alc28-app-s3tc",
+        "common",
+        "s3tc",
+        "alc28-index-s3tc",
+        "frozen29-patch-s3tc",
+        "copper210-patch-s3tc"
+      ],
+      "size": 12964496,
+      "directory": 12932832
+    },
+    "etc2": {
+      "files": [
+        "alc28-app-etc2",
+        "common",
+        "etc2",
+        "alc28-index-etc2",
+        "frozen29-patch-etc2",
+        "copper210-patch-etc2"
+      ],
+      "size": 12964496,
+      "directory": 12932832
+    }
+  }
+}
