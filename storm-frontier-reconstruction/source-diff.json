@@ -1,0 +1,298 @@
+{
+  "data/items.json": {
+    "bytes": 65148,
+    "sha256": "12c94bce7082d4a7a306dc5f98b92add5af362b3ee7efd8dbda0df2e693ba8df"
+  },
+  "project.godot": {
+    "bytes": 875,
+    "sha256": "ed32720f9e8519644c55edb145ae23669002f655aaecc609b8f55fa209762049"
+  },
+  "scripts/context_targets.gd": {
+    "bytes": 5301,
+    "sha256": "2caf5f0ee32dd979fecf3a5a4dbd79ec6b2fda5a0fc18bae542bc32cc8cb6974"
+  },
+  "scripts/expedition_finds.gd": {
+    "bytes": 38009,
+    "sha256": "c5603c00777c65f62f024d971f055fc154c53bda255e3540a4f2b8c5fa6e0fa3"
+  },
+  "scripts/expedition_frontier.gd": {
+    "bytes": 33106,
+    "sha256": "39fedc06ea614ce63df6d12871e0ddceb43e02c036d63cda09d68c096177995e"
+  },
+  "scripts/main.gd": {
+    "bytes": 24062,
+    "sha256": "aef7dbf08621c0a2d57900d3321ce1db8e434e26739143c5858f61a09926931a"
+  },
+  "scripts/main_previous.gd": {
+    "bytes": 35295,
+    "sha256": "b3b7575a27384de26b37f67b03196e589e2c3b52b87e71db6eebe9420ee17596"
+  },
+  "scripts/premium_device.gd": {
+    "bytes": 17540,
+    "sha256": "837e472c6b3848c76028f588ca2119b94dfcc94542869b48cc25cb15a84cf67b"
+  },
+  "scripts/stf_architecture.gd": {
+    "bytes": 5149,
+    "sha256": "9b93f131d125521a4dc870a28fbbaa6c03a971a6e9cd78c0faad0bcfdcb34b68"
+  },
+  "scripts/stf_architecture_coat.gdshader": {
+    "bytes": 4233,
+    "sha256": "381486561d3c6a2ab482ebd3783af47fe1ac735490b9891d65aa49c831c1751b"
+  },
+  "scripts/stf_architecture_glass.gdshader": {
+    "bytes": 660,
+    "sha256": "468671254c71d8d3a28a2813d837c7b94773826eac141c3bd3cfc4306b4a7ad2"
+  },
+  "scripts/stf_architecture_windward.res": {
+    "bytes": 874095,
+    "sha256": "35ecf5985c89cef5b983b6a74499ca7214088aac38251476040e39d034678b87"
+  },
+  "scripts/stf_atmosphere.gd": {
+    "bytes": 12595,
+    "sha256": "6c2d762cdd9acb95f1481b99dee85cc090f1467dc6f86cb6c60407c696159975"
+  },
+  "scripts/stf_atmosphere_cataract.gdshader": {
+    "bytes": 2771,
+    "sha256": "711868dc3a3cdeb4c310096262327ee718f05f5a248181f602582c1fcd6eeb74"
+  },
+  "scripts/stf_atmosphere_filament.gdshader": {
+    "bytes": 1345,
+    "sha256": "69f53df7badc77066bd4ac014c8158b389b549566b6aff80b17c1f782e9de24d"
+  },
+  "scripts/stf_atmosphere_foehn.gdshader": {
+    "bytes": 7139,
+    "sha256": "8419bfe914a7e2a085834c739c0cf9ee7900460f7fc9ef91ec815a5e8c2f9341"
+  },
+  "scripts/stf_atmosphere_fork.gd": {
+    "bytes": 10583,
+    "sha256": "12626cca3e7a47c495b49043ed19b76acb2428cff05aedc3b5931388f5419d41"
+  },
+  "scripts/stf_atmosphere_ravine.gd": {
+    "bytes": 4596,
+    "sha256": "5905c8b4c81a2bfed9ea5429edc234438366b97b6b0c62a185c268e4ddb85866"
+  },
+  "scripts/stf_atmosphere_shear.bin": {
+    "bytes": 239468,
+    "sha256": "3f8a3a6d19d13413f5894ee8c41abd83e9b23393c4742a09b04f47513ad10019"
+  },
+  "scripts/stf_atmosphere_sleet.gdshader": {
+    "bytes": 2014,
+    "sha256": "d9931e15e05b80982a65cc269bb594c2703f974ce40acadedf38e077852377eb"
+  },
+  "scripts/stf_atmosphere_summits.bin": {
+    "bytes": 717596,
+    "sha256": "2f06c3eb202c224585f7fd1f8b3893b034f3bcb7a523eda10cc87d04bcff1f0b"
+  },
+  "scripts/stf_audio.gd": {
+    "bytes": 14904,
+    "sha256": "dd30af083ec2ad35cab5c29a75509e0e0d3f2d99ce2eca91c0bf4484de0084ad"
+  },
+  "scripts/stf_field.gd": {
+    "bytes": 6715,
+    "sha256": "84954d7d0e975639bb1c2f216f5e808c0d1344108fd152823a886646245da5bb"
+  },
+  "scripts/stf_game.gd": {
+    "bytes": 18902,
+    "sha256": "a25b7f0f3d59082f7a5b7d0d85e8b14aa26ba6c59a5ecd4666375da47615940f"
+  },
+  "scripts/stf_gate.gd": {
+    "bytes": 3863,
+    "sha256": "16aab49541e5527ee5e05b5d61e6af563f6b1965da10e6fe6c9e6d5a93378ac0"
+  },
+  "scripts/stf_geology.gd": {
+    "bytes": 5001,
+    "sha256": "1c0bd9f3280dfb4c7ed2bac752fc2b633d2fbe5c33eb56fcabca5be9fa7017fa"
+  },
+  "scripts/stf_geology.gdshader": {
+    "bytes": 4063,
+    "sha256": "f158f6a1b7d0da2f65786ae78b535c1752804e477e243449fd07808002546898"
+  },
+  "scripts/stf_geology_choir.res": {
+    "bytes": 972220,
+    "sha256": "084a8819d732197a3b8f2b48e762430b9d4185185156fb53596d9f6cc285fbf1"
+  },
+  "scripts/stf_grid.gd": {
+    "bytes": 6363,
+    "sha256": "c2fde17d8d4cdab89b76cee90dc76783e4b54e437f1aa09c977c59d8f00fd4ad"
+  },
+  "scripts/stf_journal.gd": {
+    "bytes": 12605,
+    "sha256": "122234ef8e94979006b4663dfd01414bea901e597dd1849396ad032015693d75"
+  },
+  "scripts/stf_legacy_furniture.gd": {
+    "bytes": 3597,
+    "sha256": "d37451c945a46fbecd0fccabd55a610df74ba7c74f499c8e8c26703f780ce5f2"
+  },
+  "scripts/stf_micro.gd": {
+    "bytes": 3257,
+    "sha256": "95c52462e80951447ca513a1c789093ea91fa61c144fab76e0c0a77b6f112162"
+  },
+  "scripts/stf_micro.gdshader": {
+    "bytes": 5287,
+    "sha256": "75e357b7b8090abe0b5888f22dcd4ac853becf105680622ad3c52bbef0e76fd4"
+  },
+  "scripts/stf_micro_weald.res": {
+    "bytes": 1168330,
+    "sha256": "86fe577ea5473f5f51b35dbdd56826773c4b23708070908b2b41d3e00e9d6228"
+  },
+  "scripts/stf_motion.gd": {
+    "bytes": 9418,
+    "sha256": "e986cbc339fada173a631884ae31b8d56f335ea2d8868178aa8502adc420801b"
+  },
+  "scripts/stf_motion_batch.gd": {
+    "bytes": 4074,
+    "sha256": "5990ae995374e93b01250a1ef951be837e9f998fe4b6ebfc2c6d0a597e058301"
+  },
+  "scripts/stf_motion_motors.res": {
+    "bytes": 42168,
+    "sha256": "b1a8493a0d95a96e7138bc44f493a75d491009c29a54577d33c5940c2ff9db8c"
+  },
+  "scripts/stf_motion_seeds.gdshader": {
+    "bytes": 955,
+    "sha256": "729b11322e7779bcf975d4c6ccb369be296222c90ea594e719b70c12399faa71"
+  },
+  "scripts/stf_paths.gd": {
+    "bytes": 11485,
+    "sha256": "e95f5c727942d70634c823e63dca31a1f9204cd24af5b496948a2f29bab8d8d8"
+  },
+  "scripts/stf_paths_art.bin": {
+    "bytes": 570330,
+    "sha256": "f6d8bb9c68f0b5dcab7e9f0e59f02566147bdd69d6aae64c16a612d16c9cd209"
+  },
+  "scripts/stf_portal.gd": {
+    "bytes": 5029,
+    "sha256": "ad03a254e426fe15a0c810c434864c852f16d7c5c8e367ac0a2801fd00e60088"
+  },
+  "scripts/stf_power.gd": {
+    "bytes": 10035,
+    "sha256": "66392c2d31cbe544fe6850efc2ddc197fd946cfccac193941f15a626256b0e5b"
+  },
+  "scripts/stf_power.gdshader": {
+    "bytes": 4015,
+    "sha256": "8ed2a88c11f2411498b3fb1d513180f3033dd3ed2856ed954a7b4310bf92f4d6"
+  },
+  "scripts/stf_power_foundry.res": {
+    "bytes": 766449,
+    "sha256": "4e6468ae8c16f0aef934dcf402ba0c844dec4cd13f0460263240aedc1000dba3"
+  },
+  "scripts/stf_reaction.gd": {
+    "bytes": 14833,
+    "sha256": "286d83db1728ad0125e6ada3bb2b8acd3b990f0619396cde92ada36a028c4b61"
+  },
+  "scripts/stf_sound_bank.bin": {
+    "bytes": 1005835,
+    "sha256": "9e1fe7be4ac8723a3f2c408527f11a0db4388f92f2e8d9b4a2f9d3a51e093047"
+  },
+  "scripts/stf_station.gd": {
+    "bytes": 11021,
+    "sha256": "909b4c51e1081defe667ff171790fd449ca9d0bedad2d92bae91bca7dc88935d"
+  },
+  "scripts/stf_station_finish.gdshader": {
+    "bytes": 5591,
+    "sha256": "e314f0e4cd5779f50105c913e35df4001b4d6cf385db53772e6b1b336907117b"
+  },
+  "scripts/stf_station_forms.res": {
+    "bytes": 1067954,
+    "sha256": "e81f55095f4d2412d02292f9a0135d45ec3200210c36cf9dc21e980dc5580abb"
+  },
+  "scripts/stf_station_glass.gdshader": {
+    "bytes": 358,
+    "sha256": "10d19bff8651e241ddabff55eb5ea759352a4c1bf226c8bce68ccf4397976bab"
+  },
+  "scripts/stf_surfaces.gd": {
+    "bytes": 4827,
+    "sha256": "1f16690033170ebea13ae80b40f8d31460f65d1a6c863485bd9a21a093930d02"
+  },
+  "scripts/stf_surfaces_architecture_coat.gdshader": {
+    "bytes": 3862,
+    "sha256": "4cd04ebb0a5b5994167cc883c9ca1190aead6505a4cdbb352e255dedfb8e5ee1"
+  },
+  "scripts/stf_surfaces_architecture_glass.gdshader": {
+    "bytes": 494,
+    "sha256": "038e47f9f05443d7db9809a6a87d3b89f591677772220007a4df1c2ea3ed5e9c"
+  },
+  "scripts/stf_surfaces_bead.bin": {
+    "bytes": 145277,
+    "sha256": "9a17a4437c0a381d189930bbe9ce87a16e90d79789d4a6f68d1f302e9b803b21"
+  },
+  "scripts/stf_surfaces_cast.gdshaderinc": {
+    "bytes": 2936,
+    "sha256": "f85a02ee9f959ae1e04264a67d47dde9e32b997f2e04e042e80bcf74de8e8f9a"
+  },
+  "scripts/stf_surfaces_fault.bin": {
+    "bytes": 358200,
+    "sha256": "dad7e2ea2ce687b7c7e18863cd3c1f192999c2218cec06ef0ddca0824f69e9ca"
+  },
+  "scripts/stf_surfaces_geology.gdshader": {
+    "bytes": 2605,
+    "sha256": "1cf25ba9557ca1132251642513e4c108e8af47f74a74f6e10f722fe87aae30e2"
+  },
+  "scripts/stf_surfaces_glass.gdshaderinc": {
+    "bytes": 1180,
+    "sha256": "b1b8369999fc32aa24b1439d05feb86d760d0c5da2469b7be764d393df390e4e"
+  },
+  "scripts/stf_surfaces_paths.gdshader": {
+    "bytes": 3617,
+    "sha256": "c9c32cacd6695b06d4977eb62235449b8d1f635a9b3ca0e8c220433617a05976"
+  },
+  "scripts/stf_surfaces_power.gdshader": {
+    "bytes": 3994,
+    "sha256": "ceab4666fcd08430ebf460d16c3400bcd070267d5e73479cd9f0d0b8b0daa6a6"
+  },
+  "scripts/stf_surfaces_station_finish.gdshader": {
+    "bytes": 5904,
+    "sha256": "8da87bbf673ec6bc10f2625e111cde66897b4eb321deb8b69db65a3dc4ef196c"
+  },
+  "scripts/stf_surfaces_station_glass.gdshader": {
+    "bytes": 653,
+    "sha256": "a06d07ca125672b54acdc0029e9446f1e6c44b388c80f0e9553a64e3a8d570d8"
+  },
+  "scripts/stf_surfaces_stone.gdshaderinc": {
+    "bytes": 2999,
+    "sha256": "0f49e7cf83d2e2740a321da480e2e69a34004d3f926ee75ba370b715696a9d69"
+  },
+  "scripts/stf_surfaces_terrain.gdshader": {
+    "bytes": 5214,
+    "sha256": "1221a49a9d0123f1f04ac9a32d808fa30d7dbec712252435e437885285fafd23"
+  },
+  "scripts/stf_terrain.gd": {
+    "bytes": 5639,
+    "sha256": "15eab135a4b55771e116c54ba225ea248355324fbe36c74eeebe710b0634caef"
+  },
+  "scripts/stf_terrain.gdshader": {
+    "bytes": 4934,
+    "sha256": "a2e1f379c6d2634c00e60de6fe9076bbc22343a0e12a792b8dd1ff53c9f302ed"
+  },
+  "scripts/stf_terrain_chart.bin": {
+    "bytes": 37976,
+    "sha256": "49407e3f3068518a2a1662d8130a91e28d6d2b47dc7d51d0b765983ed924d3ba"
+  },
+  "scripts/stf_terrain_cuesta.res": {
+    "bytes": 1257301,
+    "sha256": "abb1bc214afafe2293e8c3171dc59a4861403fb52b13c96af135e7849cbf05ef"
+  },
+  "scripts/stf_terrain_stone.bin": {
+    "bytes": 262144,
+    "sha256": "527610b3eecefafde8669512e8d4da74f5eafff75b0392bf5f3f730b72cc77e2"
+  },
+  "scripts/stf_world.gd": {
+    "bytes": 10271,
+    "sha256": "d80f544e239ef57ad7621db3c51fc83e15e218d66deced17f15e24d9700e1f19"
+  },
+  "scripts/ui.gd": {
+    "bytes": 8514,
+    "sha256": "e48605d4f92108e3ed3e6008193f76f8922811ed47fbf83c443b0306bf14a569"
+  },
+  "scripts/world_action_card.gd": {
+    "bytes": 4283,
+    "sha256": "d387706af93c136349b7ca2f19efecf2cb08b6fc924254fdcb9cc422ee1b1365"
+  },
+  "scripts/world_perimeter.gd": {
+    "bytes": 22799,
+    "sha256": "388e11bebf6bf8f7dbafb880061a66d7dbc7d8658e5578b7670de439766e8cfc"
+  },
+  "scripts/world_relics.gd": {
+    "bytes": 11487,
+    "sha256": "f036225ff629cf288e054b5b794630d80eab24d4fe63dfa82ffa7c86b56ed2e9"
+  }
+}

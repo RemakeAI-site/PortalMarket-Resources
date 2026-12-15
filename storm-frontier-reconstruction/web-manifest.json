@@ -1,0 +1,95 @@
+{
+  "version": "2.12.0",
+  "baseline": "e886c7f24e3fe61c6cfbb5e7045131f186e86a30",
+  "world_id": 8,
+  "fixture": false,
+  "files": {
+    "index.html": "9f44890990a07a207e46f05f4ff804e95d6e75b72d99fe07d14bd4fbc6885bf5",
+    "pm212-both-patch-bc942babaf5c82c4.bin": "bc942babaf5c82c47701909430d5d819e6511b44ebc1ef594f0c1b42756d1632",
+    "pm212-etc2-patch-5df15db4dcbb3a6b.bin": "5df15db4dcbb3a6b6a7e0872796d3acc949efbb6d95b7baaac479648f500d926",
+    "pm212-s3tc-patch-f392ddfa10c00df0.bin": "f392ddfa10c00df0736ffa32c77326e15bf40f07e19503b2e1d8cff1aea568fa",
+    "pm212-storm-0318b22b3d3a70f7.bin": "0318b22b3d3a70f7bc245afe15e1ee06f87e7c606e2d243b3237e0660cc228ed",
+    "pm212-storm-23963daeb83edd35.bin": "23963daeb83edd3571723b13b2067ea1530c3a2fb15d0a45d353c4fd72592c27",
+    "pm212-storm-31614346931c5a1e.bin": "31614346931c5a1e03b25fc4e2057ade83e99fb5697cd4dbe37df38921b44661",
+    "pm212-storm-406eedcb62b26707.bin": "406eedcb62b26707fcda4cea7af170ea6ef892b4399a3e925ed4eb6466389443",
+    "pm212-storm-586a310d61224076.bin": "586a310d612240766814aaa2f63065c6022c0eb50aebcc536056842291e5bf8b",
+    "pm212-storm-654e235846ed65e1.bin": "654e235846ed65e1dc8f5db8d3f9af24bbcaf3fac51069e89e0e6d3b8897c194",
+    "pm212-storm-8a786cf2871d63f3.bin": "8a786cf2871d63f3997b1c7c09b54052b1f361e40be17a9194eb8919d5a88080",
+    "pm212-storm-8cd17b35934fdefc.bin": "8cd17b35934fdefc23472cd8b40731c06c305e0f4091769286d25f9de37094d7",
+    "pm212-storm-9c730bc662118f5b.bin": "9c730bc662118f5bcc1c7cbb0fb805a4a4e2a93910abb1bf86cb3bd8d7cad75d",
+    "pm212-storm-9f5f6b666897f8aa.bin": "9f5f6b666897f8aab2fc9ce029aa026cba3b6f6d8e1c609c9c62840ed2a92c48",
+    "pm212-storm-af140c01e5baa627.bin": "af140c01e5baa627a8bd02b54f8aa68d68520ac0272bb5b69c43eda6378ea612",
+    "pm212-storm-b08cb5421b300253.bin": "b08cb5421b30025343f43a4e2e09c8e735cd9ebb4c0cfa34910d2268762592ff",
+    "pm212-storm-d0e465c0b9b16230.bin": "d0e465c0b9b16230ad30e4916055641a81a569386d4272254ed6f49a10b49922",
+    "pm212-storm-e5e07041ce8f3dca.bin": "e5e07041ce8f3dca6370ac3e8b90e810e84432e50181997dd285f156bc810b96",
+    "pm212-storm-f27289745836347f.bin": "f27289745836347fe84797604fe2bdf3560dda4a0b5bf5c7b6ef641338e8f28e",
+    "pm212-storm-f2fbfeec707b2a9b.bin": "f2fbfeec707b2a9b1d167f081be22cb6d3aec5035af6b11d7306c235717ec93f",
+    "pm212-storm-fc83e6f52d4d48f1.bin": "fc83e6f52d4d48f13f6811248938cf7b27c391537182718a76619705df2d392c",
+    "portal-loading-storm-50069795a06fec7c.js": "50069795a06fec7c639414304c75720dfd9013430d9adc22a5c06cc6cc1314e1"
+  },
+  "startup_compressed": {
+    "both": {
+      "before": 23050980,
+      "after": 23137769,
+      "new_patch_only": 86789
+    },
+    "s3tc": {
+      "before": 18516202,
+      "after": 18602483,
+      "new_patch_only": 86281
+    },
+    "etc2": {
+      "before": 18067501,
+      "after": 18153783,
+      "new_patch_only": 86282
+    }
+  },
+  "world_before_compressed": 72303,
+  "world_after_compressed": 9327980,
+  "world_pck_sha256": "3295e7c799838b071335b3ac43c4b0d86d0384e47147a178a1f422b84d3d8b47",
+  "profiles": {
+    "both": {
+      "files": [
+        "alc28-app-both",
+        "common",
+        "s3tc",
+        "etc2",
+        "alc28-index-both",
+        "frozen29-patch-both",
+        "copper210-patch-both",
+        "sunken211-patch-both",
+        "storm212-patch-both"
+      ],
+      "size": 21718592,
+      "directory": 21684800
+    },
+    "s3tc": {
+      "files": [
+        "alc28-app-s3tc",
+        "common",
+        "s3tc",
+        "alc28-index-s3tc",
+        "frozen29-patch-s3tc",
+        "copper210-patch-s3tc",
+        "sunken211-patch-s3tc",
+        "storm212-patch-s3tc"
+      ],
+      "size": 13490608,
+      "directory": 13459008
+    },
+    "etc2": {
+      "files": [
+        "alc28-app-etc2",
+        "common",
+        "etc2",
+        "alc28-index-etc2",
+        "frozen29-patch-etc2",
+        "copper210-patch-etc2",
+        "sunken211-patch-etc2",
+        "storm212-patch-etc2"
+      ],
+      "size": 13490608,
+      "directory": 13459008
+    }
+  }
+}
