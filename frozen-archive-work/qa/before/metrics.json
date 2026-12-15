@@ -1,0 +1,44 @@
+[
+  {
+    "draw_calls": 841,
+    "median_frame_ms": 1364.329,
+    "name": "entry",
+    "p90_frame_ms": 1470.81,
+    "primitives": 210860
+  },
+  {
+    "draw_calls": 489,
+    "median_frame_ms": 1911.216,
+    "name": "west",
+    "p90_frame_ms": 2412.567,
+    "primitives": 164582
+  },
+  {
+    "draw_calls": 426,
+    "median_frame_ms": 2097.507,
+    "name": "east",
+    "p90_frame_ms": 3198.763,
+    "primitives": 157250
+  },
+  {
+    "draw_calls": 412,
+    "median_frame_ms": 1286.917,
+    "name": "north",
+    "p90_frame_ms": 1521.594,
+    "primitives": 147946
+  },
+  {
+    "draw_calls": 166,
+    "median_frame_ms": 1295.712,
+    "name": "home",
+    "p90_frame_ms": 1594.095,
+    "primitives": 91113
+  },
+  {
+    "draw_calls": 361,
+    "median_frame_ms": 1562.796,
+    "name": "observatory",
+    "p90_frame_ms": 1949.513,
+    "primitives": 144654
+  }
+]

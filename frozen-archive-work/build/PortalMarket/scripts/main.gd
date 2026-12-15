@@ -303,6 +303,7 @@ func travel(dest):
 	portal_sequence += 1
 	prefetch_candidate = -1
 	portal_loading.hide()
+	if OS.has_feature("web") and int(dest)==5: JavaScriptBridge.eval("performance.mark('pm:frozen-travel-requested')")
 	ui.veil.color = Color("101b26").lerp(Color(g.worlds[dest].accent), 0.17)
 	ui.veil.color.a = 0.0
 	_scene_script(PORTAL_SIGNATURES).bind_veil(ui.veil, int(dest) if dest > 0 else int(s.world))
@@ -338,6 +339,8 @@ func travel(dest):
 	if DisplayServer.get_name() != "headless": await get_tree().process_frame
 	await reveal_portal()
 	switching = false
+	if OS.has_feature("web") and int(dest)==5 and world and world.new_frozen:
+		JavaScriptBridge.eval("performance.mark('pm:frozen-controls-ready')")
 	save_game()
 	toast(g.worlds[dest].name + "   /   " + ("Портал позади вас" if dest else "Товар можно выставить прямо из рюкзака"))
 

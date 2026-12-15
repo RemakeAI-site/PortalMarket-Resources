@@ -54,6 +54,13 @@ static func apply(app,q: int) -> void:
 		if motion and motion.has_method("apply"): motion.apply(app,q)
 
 static func adjust(app,q: int) -> void:
+	var world := app.level.find_child("FrozenArchive29",true,false) as Node3D
+	if world:
+		for key: String in ["terrain","ice","station","lab","glacier","bank","detail","motion","materials"]:
+			var path := "res://scripts/frozen_%s.gd" % key
+			if not ResourceLoader.exists(path): continue
+			var mod: Script = app._scene_script(path)
+			if mod and mod.has_method("quality"): mod.quality(app,world,q)
 	if ResourceLoader.exists(AURORA):
 		var sky: Script = app._scene_script(AURORA)
 		if sky:

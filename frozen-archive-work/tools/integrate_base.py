@@ -72,4 +72,13 @@ edit('scripts/main.gd',[
 ('\t\t_scene_script(WORLD_ATMOSPHERE).apply(level, env, id, int(g.settings.quality))', '''		if id == 5 and world and world.new_frozen:
 			_scene_script("res://scripts/frozen_world.gd").adjust(self,int(g.settings.quality))
 			return
-		_scene_script(WORLD_ATMOSPHERE).apply(level, env, id, int(g.settings.quality))''')])
+		_scene_script(WORLD_ATMOSPHERE).apply(level, env, id, int(g.settings.quality))'''),
+('\tportal_loading.hide()\n\tui.veil.color = Color("101b26")', '''\tportal_loading.hide()\n\tif OS.has_feature("web") and int(dest)==5: JavaScriptBridge.eval("performance.mark('pm:frozen-travel-requested')")\n\tui.veil.color = Color("101b26")'''),
+('\tawait reveal_portal()\n\tswitching = false\n\tsave_game()', '''\tawait reveal_portal()\n\tswitching = false\n\tif OS.has_feature("web") and int(dest)==5 and world and world.new_frozen:\n\t\tJavaScriptBridge.eval("performance.mark('pm:frozen-controls-ready')")\n\tsave_game()''')])
+edit('scripts/context_targets.gd',[
+('\t"alc": "АЛХИМИЯ",','\t"alc": "АЛХИМИЯ",\n\t"frozen": "ЛЕДОВАЯ ЭКСПЕДИЦИЯ",'),
+('\tif kind == "alc": title = str(body.get_meta("alc_title","АЛХИМИЯ")).to_upper()','\tif kind == "alc": title = str(body.get_meta("alc_title","АЛХИМИЯ")).to_upper()\n\tif kind == "frozen": title = str(body.get_meta("frozen_title","ЛЕДОВАЯ ЭКСПЕДИЦИЯ")).to_upper()'),
+('or str(data.key).begins_with("alc:")) and app.focus', 'or str(data.key).begins_with("alc:") or str(data.key).begins_with("frozen:")) and app.focus')])
+edit('scripts/world_action_card.gd',[
+('var contract: bool = str(data.key).begins_with("contract:") or str(data.key).begins_with("alc:")',
+ 'var contract: bool = str(data.key).begins_with("contract:") or str(data.key).begins_with("alc:") or str(data.key).begins_with("frozen:")')])
