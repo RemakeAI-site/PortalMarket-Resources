@@ -21,3 +21,11 @@
 5. №8 Янтарный Сад, ID 9: не начато.
 6. №9 Тихая Орбита, ID 10: не начато.
 7. №10 Астральный Рубеж, ID 11: не начато.
+
+## World 5 of this itinerary numbering: Медная Пустошь (game ID 6)
+- Live stable: 2.9.0 Морозный Архив, verified both Pages entry points and all changed assets at `12ab939dc7e3be1ac28a76e91c62b541307dffcd`. Completed 1 of 7 worlds; 2.8.0 rollback remains available.
+- This world's correct target: **2.10.0**. Base/rollback: `rollback-before-copper-wasteland-2.10.0` at stable SHA above. Development: `reconstruction/copper-wasteland`.
+- Binding original spec extracted verbatim, internal ID 6 verified; dedicated editor snapshot taken.
+- Source audit: old flat slab, shape perimeter narrowing at the east cut, existing pressure washing, three timed nodes, vault and all historical deposit IDs located and recorded for preservation. Native before capture report running, archived independently of implementation.
+- Wave 1 started: roles #1 terrain, #2 geology, #4 industry shell, #5 interiors, #6 rail, #7 Greater Forge. All six Astra 6.3 with persistent effort. No role yet marked complete. Integration, roles #3/#8/#9/#10/#11, independent #12, QA and release are uncompleted.
+- Design: terracotta Great Canyon, cold graphite works, and warm process-only lights; coherent route from ore handling through the main Forge to cast products. Stable branch remains unchanged during implementation. Preserve existing legacy pressure washing, items and phase progress.
