@@ -1,0 +1,310 @@
+{
+  "data/items.json": {
+    "bytes": 69667,
+    "sha256": "0c5c82e855566dd9ee9151173cdfa8c0d7291ba402bcb50a89b4d8f0929600c8"
+  },
+  "project.godot": {
+    "bytes": 875,
+    "sha256": "597102794d5e86502b142b1acc8f6ee9f9420cde27a7a71303fe9cca160c8916"
+  },
+  "scripts/amg_architecture.gd": {
+    "bytes": 6422,
+    "sha256": "0302d2ca5bc186ca5de33bb662a3a7b42f5f03ac9ca9d40caa799c1bcdc5d5ab"
+  },
+  "scripts/amg_architecture_coat.gdshader": {
+    "bytes": 5086,
+    "sha256": "9c6c1ccaa068cb9c2b0c987da037d6586de747e65fd5f3af64e24f22d231b165"
+  },
+  "scripts/amg_architecture_glass.gdshader": {
+    "bytes": 876,
+    "sha256": "e24ffa71b6f6a8ec6a7bfcb040d76508cb411e79e0bf076bc58635c5792ee0a0"
+  },
+  "scripts/amg_architecture_leaf.res": {
+    "bytes": 1341539,
+    "sha256": "566ed44a7e0eaa8ebafcb3711fec076f2f7e659f4a14a303d091afb9f4c3692b"
+  },
+  "scripts/amg_atmosphere.gd": {
+    "bytes": 12367,
+    "sha256": "8204cf07c76152cab4889479ffeac12b68bfe3f99eafb24b4a1118076b2b8418"
+  },
+  "scripts/amg_atmosphere_arak.bin": {
+    "bytes": 300454,
+    "sha256": "a1a3d92c0fab087f3644955f51ac4f4f5c6f3bc7c2c7c8409ac096d27d2a7a44"
+  },
+  "scripts/amg_atmosphere_coronets.bin": {
+    "bytes": 274028,
+    "sha256": "7a1fedc675dd7e0eef1b2f7f4fde099699131b46bd954017d2d499861add514b"
+  },
+  "scripts/amg_atmosphere_field.gd": {
+    "bytes": 5504,
+    "sha256": "21fcf25fa96e085b2dccdf9406aea53ffaebb8527ca18ea75731625570e7d610"
+  },
+  "scripts/amg_atmosphere_rain.gdshader": {
+    "bytes": 1725,
+    "sha256": "0a37b0d6345260638842306bb4f4ea0b94c8ebb2a7942607fcf56bb81afc3295"
+  },
+  "scripts/amg_atmosphere_silk.gdshader": {
+    "bytes": 2480,
+    "sha256": "290868b085c606857e271de4d04778ddb02297e71e1f9694f3e8132907035f60"
+  },
+  "scripts/amg_atmosphere_sky.gdshader": {
+    "bytes": 6957,
+    "sha256": "35225a3d81fdbde09bd3d734ba2425f0001bd7e30e58dec7f54ae57e4fcb2c7b"
+  },
+  "scripts/amg_atmosphere_veil.gdshader": {
+    "bytes": 2684,
+    "sha256": "b99d2e6fec7af7d051e94775804271446a8de37d842c8fe3eb6b3bccd17578bb"
+  },
+  "scripts/amg_atmosphere_velvet.bin": {
+    "bytes": 94859,
+    "sha256": "c9c35b8292f95bacfcb9b3abf6769461a68cfd14fb3d313e201d9e8d9e308f1b"
+  },
+  "scripts/amg_audio.gd": {
+    "bytes": 13778,
+    "sha256": "e47018778afac2f787b093b68e8b43e5e24d313115f5db8cb2509638515639d5"
+  },
+  "scripts/amg_botany.gd": {
+    "bytes": 15156,
+    "sha256": "d3b1cd409e8064e39824a87c35c36946218f3478928ae6b1f86c54737201231a"
+  },
+  "scripts/amg_botany.gdshader": {
+    "bytes": 4577,
+    "sha256": "fdf823c0157d6bea5ba1134b82a2a1e0c2b00ff44837a82dd29dea91b573b85a"
+  },
+  "scripts/amg_botany_fables.res": {
+    "bytes": 1132467,
+    "sha256": "b92c2dcf144361eda1a8fe0e5a69f3c4bb647ab9a9112c9cd72a79efcada9ef8"
+  },
+  "scripts/amg_botany_glaze.gdshader": {
+    "bytes": 889,
+    "sha256": "9c4e530ead7a5d9322c115c00b4578e689809c3b9708b5f73e34240cd8fb28bc"
+  },
+  "scripts/amg_cultivation.gd": {
+    "bytes": 6474,
+    "sha256": "42c3c923941149fb8f41b295a52e4cd23afb1a8eed54388213a110cdfa29ea31"
+  },
+  "scripts/amg_display_contract.gd": {
+    "bytes": 4798,
+    "sha256": "47a63472562695cbfb20f560578dc3e6058d95959e9ce719db7ddb127e90a7b9"
+  },
+  "scripts/amg_fauna.gd": {
+    "bytes": 21058,
+    "sha256": "2c020d6076567006e2f9ce08f0fd9d4bea767bec39b02c540a37a3a0c949aad0"
+  },
+  "scripts/amg_fauna.gdshader": {
+    "bytes": 5687,
+    "sha256": "7c0f352360c14997405be82bc25e44e27d0f9a61afd6c701c4b90d32cd0169f0"
+  },
+  "scripts/amg_fauna_codex.res": {
+    "bytes": 209244,
+    "sha256": "4dc677d2b0b730067381bb75163cb282962323b3d9a8e7fab848914c79c618a6"
+  },
+  "scripts/amg_field.gd": {
+    "bytes": 7150,
+    "sha256": "ff2bf78d9a1223c4a797193a045c6fbfeca2eadcf35c133b3af1ccb62d9a254a"
+  },
+  "scripts/amg_game.gd": {
+    "bytes": 10563,
+    "sha256": "adda61f84cd6c1dd96eb26a234084ab0b1ab10f70f89d880cc5ec5513f09fc8d"
+  },
+  "scripts/amg_gate.gd": {
+    "bytes": 2208,
+    "sha256": "c584ffe1947cd91d172ae6928f96d8fd276deec8c3304090cde01ba51c21d428"
+  },
+  "scripts/amg_grid.gd": {
+    "bytes": 7507,
+    "sha256": "9140789bbe13f7846d74d6c954a381409c8374ddfc18d11f9d62107e189f2a3f"
+  },
+  "scripts/amg_grid_tools.gd": {
+    "bytes": 3935,
+    "sha256": "f5ea837a90def3ac2b0ef6678fd04136c9e882a0b3eded6aaf26acdac959cc9c"
+  },
+  "scripts/amg_growth.gd": {
+    "bytes": 14763,
+    "sha256": "2606d4e960f9602ff965b622838be56a9d1a4da43f3d652ccd078d6d3a81f722"
+  },
+  "scripts/amg_hybrid.gd": {
+    "bytes": 4507,
+    "sha256": "4b81b3b87013597106828ae9d668669430de879900a064f73142412bfb2c6e6c"
+  },
+  "scripts/amg_journal.gd": {
+    "bytes": 14208,
+    "sha256": "98b15b7c105d3bbbf00d1f8280c4c7b69f128f5a21885ae656be89ba2966a918"
+  },
+  "scripts/amg_journal_routes.gd": {
+    "bytes": 15820,
+    "sha256": "7ea8912d218d3d723d52a52cf5fb5669012f83bfa8f1c95a166df630a3c59492"
+  },
+  "scripts/amg_legacy.gd": {
+    "bytes": 3371,
+    "sha256": "5bd0216e382cf004fb2e2c2b2404107c1aa19d784d61917da39b77e817ba03a0"
+  },
+  "scripts/amg_micro.gd": {
+    "bytes": 3409,
+    "sha256": "12bb6fb7c14effc200f6ae5b3f9edf983787713a6d6493a8a15a198039066cf5"
+  },
+  "scripts/amg_micro.gdshader": {
+    "bytes": 3840,
+    "sha256": "0e5ade3a565584ac24725ea3da2a238303375691e17902628b13fffff288a701"
+  },
+  "scripts/amg_micro_lace.res": {
+    "bytes": 1381748,
+    "sha256": "e1cf0d9d429ed0814981d309d7d232016c8f3ff38380545d91d1d1227579ceb3"
+  },
+  "scripts/amg_motion.gd": {
+    "bytes": 10333,
+    "sha256": "248c974a5a201eea576136928295ec6daa760da87705dc3785870d428418c0eb"
+  },
+  "scripts/amg_motion_batch.gd": {
+    "bytes": 7335,
+    "sha256": "158c3c8d25063336b17dbee22d2ba5c5f00ee7db6460bcff197d2b116d93a191"
+  },
+  "scripts/amg_motion_inlays.res": {
+    "bytes": 282812,
+    "sha256": "47e4672c7b2ed9eba427902018477c242ca2c5adc0d09da408f67b481ec25cb4"
+  },
+  "scripts/amg_portal.gd": {
+    "bytes": 7813,
+    "sha256": "14acefa1dadb34505ee1b24e8fcbece0c10eca5d5bde4f935958f5a072e2eb84"
+  },
+  "scripts/amg_portal_amber.gdshader": {
+    "bytes": 765,
+    "sha256": "c0e5601c76f8842534f346da91bcbeb1bcd5fe09ad882035881a42eb2066e032"
+  },
+  "scripts/amg_resin.gd": {
+    "bytes": 7392,
+    "sha256": "4697dc75f4897563de00d73ba34d67b3ca95e5799293e44135e5a4491183ed69"
+  },
+  "scripts/amg_resin.gdshader": {
+    "bytes": 6767,
+    "sha256": "455527b7219bdffa824c437c96cac1391652d07769a2d7c42a7346f6e8add3a0"
+  },
+  "scripts/amg_resin_lacuna.res": {
+    "bytes": 1137019,
+    "sha256": "f16deb5866acc46dee1b95f4ba447b0e0758a51a281a1a7992191f55b86e028a"
+  },
+  "scripts/amg_resin_lens.gdshader": {
+    "bytes": 1183,
+    "sha256": "209566085a1569e4a1315a1d57b38228ac7cebaae80dedeb97dd86e2dfb8d7e0"
+  },
+  "scripts/amg_royal.gd": {
+    "bytes": 12904,
+    "sha256": "ebb52b3bfe47b9e4e34c9037eee7580304586396b639bbf350e9134d9b4e4190"
+  },
+  "scripts/amg_royal_art.res": {
+    "bytes": 1085589,
+    "sha256": "f79c84bb2a767123692b5ac87d599a3cd53a018ba30dded5644fca758f2b29c0"
+  },
+  "scripts/amg_sound_bank.bin": {
+    "bytes": 1010585,
+    "sha256": "c18489ade16d6c9231afc8003730089ba316bcc5923f5cf9ea3a02da3a451b8a"
+  },
+  "scripts/amg_surfaces.gd": {
+    "bytes": 4283,
+    "sha256": "36d341d98bc5c647f12ef270c6af08aaf68419c7e2e4a58554d045ce80b6e23f"
+  },
+  "scripts/amg_surfaces_bell.bin": {
+    "bytes": 189582,
+    "sha256": "4e675167bdb43cc8a89c220b22e6c449dba7d2af1b04cfb0273df91df6c573da"
+  },
+  "scripts/amg_surfaces_bell.gdshader": {
+    "bytes": 8204,
+    "sha256": "871075d396206d7551bd7aef88f32931c2cec54fa51e19ffc5c1e24d9b19a96a"
+  },
+  "scripts/amg_surfaces_flute.bin": {
+    "bytes": 146564,
+    "sha256": "23cc61c878dc3bac672220233070779300b01be8dee4e675d592482c09f66101"
+  },
+  "scripts/amg_surfaces_gate.gdshader": {
+    "bytes": 2479,
+    "sha256": "5c7605a1b3dc706bced525df57b46d06afe7f0b1327b27f214fcadfa82a4a5ae"
+  },
+  "scripts/amg_surfaces_marl.bin": {
+    "bytes": 473684,
+    "sha256": "0981509f95052bccd27cac6378e98a22c6fc10072e29348b85266606b3f4f670"
+  },
+  "scripts/amg_surfaces_marl.gdshader": {
+    "bytes": 7644,
+    "sha256": "618d612109e5fb46e91b7e80beb8fba2c2e60ce1b15db712ba81b6633f2e1ab7"
+  },
+  "scripts/amg_surfaces_resin.gdshader": {
+    "bytes": 8846,
+    "sha256": "f87c3c8f3996066ad63e274cb6006c803ea52b8e57e03f5e6a1e9dac303cb41f"
+  },
+  "scripts/amg_surfaces_royal.gdshader": {
+    "bytes": 6311,
+    "sha256": "322c57af7c726ee7bc6bf09e40beefc63d2a946dda99de9244db22a0a0adb83a"
+  },
+  "scripts/amg_surfaces_royalglass.gdshader": {
+    "bytes": 1520,
+    "sha256": "1b9346041e238242712cb2348c74840c3bf1c2e7703e1458bb77cfa17bc5b2ae"
+  },
+  "scripts/amg_surfaces_seed.gdshader": {
+    "bytes": 8041,
+    "sha256": "1149d0ddd9c9862d554c3f278818211e15759c5a634b08a8b338c824dac6a671"
+  },
+  "scripts/amg_surfaces_seedglass.gdshader": {
+    "bytes": 1331,
+    "sha256": "feace5a966f68fe13d1e4d7f423eb792397f96974b4ff32dd7f35bcdb16fd902"
+  },
+  "scripts/amg_terrain.gd": {
+    "bytes": 9990,
+    "sha256": "8640911836207cede61c79ebe76c2884cd991ea3b98ad1b3b2e9a415d3fb49f5"
+  },
+  "scripts/amg_terrain.gdshader": {
+    "bytes": 4153,
+    "sha256": "8d58434c8461b9fca3c946e527590598c75bbe286842863a83eba55752a3e4ae"
+  },
+  "scripts/amg_terrain_chart.bin": {
+    "bytes": 60372,
+    "sha256": "2aeeaf7714e705ec65bb442afef34caa8e55e418a1f8e6ae593ada00b978e365"
+  },
+  "scripts/amg_terrain_relief.res": {
+    "bytes": 1258830,
+    "sha256": "b70c8d19d61c8d1794edd34d8865be0224e281a1f40350909d937d1be3e643d9"
+  },
+  "scripts/amg_terrain_weave.bin": {
+    "bytes": 65536,
+    "sha256": "50821abc7d7e25799fb33c6029719fddbf7ee89224bad402c8d2ed81337750da"
+  },
+  "scripts/amg_world.gd": {
+    "bytes": 7941,
+    "sha256": "6acc8c538fb42d73eb832ddd6b423c4096e228da2929a35f9ec44ed969a0aa90"
+  },
+  "scripts/context_targets.gd": {
+    "bytes": 5488,
+    "sha256": "b143dbd2e79f0a1af6ec142a01274caf3031e989cab4edf9d1dc692f15d02a18"
+  },
+  "scripts/expedition_finds.gd": {
+    "bytes": 46612,
+    "sha256": "8aed73838e3429f7d021c7fa0892fb8be4b9821c45fbf95038bd967dd4a72fb8"
+  },
+  "scripts/expedition_frontier.gd": {
+    "bytes": 34720,
+    "sha256": "f7faa0010567bc5da44dff1a8190b107c0fc06468034ed21d4e05e424ca8eb8b"
+  },
+  "scripts/main.gd": {
+    "bytes": 26122,
+    "sha256": "e5f582a38c32439729b17c7a0be8b4ac5bd34b595345d445d27583e600f65788"
+  },
+  "scripts/main_previous.gd": {
+    "bytes": 35509,
+    "sha256": "6310b24ad131ea0dde05e43e46df5057eb259b10cb018807a0cbdf12f1c8d8bc"
+  },
+  "scripts/ui.gd": {
+    "bytes": 8890,
+    "sha256": "a4b1aa7dcf50e6961e1ada624542d991b1544480f7dc9a154352f7a0256e59d3"
+  },
+  "scripts/world_action_card.gd": {
+    "bytes": 4322,
+    "sha256": "61eddfd56ca6a399486b82a2171ac5914664a29c5d81696625526dd959438918"
+  },
+  "scripts/world_perimeter.gd": {
+    "bytes": 23134,
+    "sha256": "c33dbd9e052af9dc2b7a0359af0cb48ffc544fee80eb0710990620a0ba7a45e4"
+  },
+  "scripts/world_relics.gd": {
+    "bytes": 11862,
+    "sha256": "e5c936feee2541146faaf3c6cf19a184d9b2d9b0b14ae186e1584e68d4789bc7"
+  }
+}

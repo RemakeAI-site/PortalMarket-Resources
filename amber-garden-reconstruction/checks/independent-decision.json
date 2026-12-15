@@ -1,0 +1,347 @@
+{
+  "decision": "GO",
+  "version": "2.13.0",
+  "world_id": 9,
+  "editor_manifest_sha256": "b75be4c21dd85ed6d8f2b78eee451401a0a52cc84656158977b34e3bd365367d",
+  "world_package": "d47445813f0603d0c599e968dceb6692cd0bf58906d38048980eea037756ec45",
+  "web_manifest_sha256": "e500d6a4b5905df1d71ab12d5dec1102c167083fcc0b65af5e3d5f97368981c3",
+  "source_diff_sha256": "eba26ae7134ff0471fd3539cc6962df1d221d45d3e2a632fbb318b22e0f40ae9",
+  "verified_profiles": [
+    "both",
+    "etc2",
+    "s3tc"
+  ],
+  "profiles_evidence": "qa/rc1/probe/pack-*/native.log, mounted by coordinator, 31/31 each; browser S3TC only",
+  "screenshots": [
+    "entry.jpg",
+    "west.jpg",
+    "east.jpg",
+    "arch.jpg",
+    "gate.jpg",
+    "cascade.jpg",
+    "greenhouse.jpg",
+    "home.jpg"
+  ],
+  "reviewed_frames": {
+    "01-zarya.jpg": "b75d691f187ef3a764ea2f6c1f4e2ff86220e0ec27b3edaac3abe415017ba7d5",
+    "02-seed.jpg": "1c8b65b92ea7b95966f2f16185b7bb2b74918e60209da734a9c4445c821da324",
+    "03-irrigation.jpg": "922aa649ada7617c4ab311567b67f0980e5d4f38549140b0d81ebd7117066c77",
+    "04-sprout.jpg": "c113f5dd7accc319fa30d3bbd52d0df366d70792d37f3cd967f95985a7e0a696",
+    "05-bud.jpg": "41e4692b4991b844cf0e085309000b684d35bd1f82c32634568d000aab4c9ed1",
+    "06-bloom.jpg": "0d52bc0bb849ccc8464b49a6d672c55b0baccdd2db00c397869388f3942d85c3",
+    "07-copal.jpg": "bc62bd8590bb5d9dbc6c21f6770c14eee1f030357dfb2eefa66f6c524f2c33f6",
+    "08-transfer.jpg": "6b25c541534502ee686dff35ffc2c954ecc7a725dd4549c3361d6ad0848c5414",
+    "09-align.jpg": "47babae9740c58b2d6d5402cddd7be252aa71db4b18de2c1a834cef37cb07785",
+    "10-pod.jpg": "bdeefc55ca71978cfb087bfe894218499aa8e002d00d62ca1066625f3bd9daf9",
+    "11-lotus-record.jpg": "ba416a7643c63b61ba81bb0d4f4af11e5683bd41feaeb6cc6413904517a01d9e",
+    "12-lotus.jpg": "a2bb82e718801720767e06d7f3bfab206b4667fb65a51195ac9e788a50a6476d",
+    "13-reserve.jpg": "25da6e5b4770069978730320c8814216608373745bc269f37cdc3c6b7ccfc87f",
+    "14-receipt.jpg": "133b1a294d2d88c6545b6d90bf4e13accb8c8a3c60a5c0db20b5cb373188488e",
+    "20-collector-0.jpg": "8cf7f1ec89aacd13f6a268e867c0ba064228885b019ffe4d54c264303a50427f",
+    "21-mould-0.jpg": "941746953102ca75aaeb50013fc66e27279d92b8704367ad8a4591460df0ce33",
+    "22-amber-0.jpg": "7099665fa23f0dd402a54833eba6daeb8ffcf32a0d75af8efbc3922e7d5ab877",
+    "30-touch-atlas.jpg": "cfd75a52fa380906c8c93597fccebfcec26b884a4881ff6d73b1e5f8bd9dd2a4",
+    "31-touch-flower.jpg": "4f61f8a7deb106907770a011091ef551a8e7aff48b465a242038f0111b30c399",
+    "32-touch-product.jpg": "07d2aca22e9f7310043cf78a026b7bd9c2c9bf5be7b971bede76ce3c3efbd788",
+    "40-root.jpg": "5a338aab1a5825277313d91cadcd79319576f41140f00263e752b6d239cdef6d",
+    "41-rear.jpg": "b31fc4ff5d756a8ed98041e3758f5597496b5f423fff0ead3bcebaa6a42a24b6",
+    "42-ceiling.jpg": "8845ead7ba27060253908f748eff5c94955702af741df0dd4942dd8509642e00",
+    "43-archive.jpg": "72594d60a5a656c70395d1f747c1df4db845271659f7e12c9d40cfcc65fcbcf7",
+    "44-lab.jpg": "61c1e96681cc41a884da0481d4f61c93d4f517056bd126a0c08e0eae63d2f25d",
+    "45-underbridge.jpg": "847f6f005802128ee5fab048f23ba9a1ce0cd3932f0b6b199f73698d1c52c5f7",
+    "46-cave.jpg": "eb48c0f87fb7f584e352baa2817e1a90d112df0b9a490ce1eb10068ab5bd2a1f",
+    "47-ridge.jpg": "d1d4d91d1446b6f39d30c7889f84dd27cebed60b2e3f7ecdd46bc142889f0b47",
+    "48-rare.jpg": "a279270351a709b05b13855ab71382f9c7c9bb0c02045f718a0d37b4b947086f",
+    "49-resin-a.jpg": "4a51ed68a7d4d9bf1cd198610d723aa4d4c6a36109439da168afece1758b20e5",
+    "50-resin-b.jpg": "5f2b9d297f3eb1b79b446f72e7e52f6935207f035afbba0af4fd1fee1990bb90",
+    "51-entry-q1.jpg": "8442a9f2c44a6386fc992c0e5bc66f4de4df65d9cdd89558a03f8d2c06bf5aab",
+    "52-hall-q0.jpg": "060a7fb40b1f041c323a711428c9275a70354d0891317ab907d97d16259f5170",
+    "52-hall-q1.jpg": "3bafb7ade2c8d5c8ae03efc32144bccd1beb6bfad0138baf371528b734445f58"
+  },
+  "independent": {
+    "checks": 1627,
+    "meters": 920.115,
+    "waypoints": 339,
+    "input_events": 167,
+    "frames": 17780,
+    "batches": 16,
+    "min_y": -3.0513014793396,
+    "max_y": 4.14420080184937,
+    "max_step_y": 0.0352951884269714,
+    "max_free_fall_frames": 0,
+    "shop_meters": 30.7758357971907,
+    "garden_meters": 889.339193869382,
+    "expected_stops": 2
+  },
+  "batches": {
+    "sow02": {
+      "checks": 164,
+      "meters": 73.2865538112819,
+      "waypoints": 29,
+      "input_events": 25,
+      "frames": 1399
+    },
+    "cross01": {
+      "checks": 153,
+      "meters": 44.1887176036835,
+      "waypoints": 16,
+      "input_events": 29,
+      "frames": 843
+    },
+    "full01": {
+      "checks": 56,
+      "meters": 3.46290560811758,
+      "waypoints": 3,
+      "input_events": 9,
+      "frames": 66
+    },
+    "unload01": {
+      "checks": 43,
+      "meters": 27.9004515334964,
+      "waypoints": 9,
+      "input_events": 1,
+      "frames": 532
+    },
+    "claim01": {
+      "checks": 111,
+      "meters": 63.590646840632,
+      "waypoints": 22,
+      "input_events": 11,
+      "frames": 1213
+    },
+    "sale02": {
+      "checks": 65,
+      "meters": 30.7758357971907,
+      "waypoints": 16,
+      "input_events": 4,
+      "frames": 682
+    },
+    "post01": {
+      "checks": 32,
+      "meters": 0.0,
+      "waypoints": 0,
+      "input_events": 2,
+      "frames": 0
+    },
+    "walk01": {
+      "checks": 98,
+      "meters": 91.4473765827715,
+      "waypoints": 33,
+      "input_events": 7,
+      "frames": 1776
+    },
+    "gate02": {
+      "checks": 77,
+      "meters": 79.2424376085401,
+      "waypoints": 25,
+      "input_events": 7,
+      "frames": 1513
+    },
+    "tunnel01": {
+      "checks": 155,
+      "meters": 136.247225511819,
+      "waypoints": 52,
+      "input_events": 7,
+      "frames": 2626
+    },
+    "north01": {
+      "checks": 144,
+      "meters": 119.385335803032,
+      "waypoints": 49,
+      "input_events": 5,
+      "frames": 2290
+    },
+    "cast1_01": {
+      "checks": 77,
+      "meters": 35.6559602282941,
+      "waypoints": 13,
+      "input_events": 8,
+      "frames": 680
+    },
+    "royal01": {
+      "checks": 165,
+      "meters": 119.626289796084,
+      "waypoints": 36,
+      "input_events": 21,
+      "frames": 2340
+    },
+    "cast0_01": {
+      "checks": 102,
+      "meters": 36.9009091444314,
+      "waypoints": 15,
+      "input_events": 13,
+      "frames": 704
+    },
+    "finger01": {
+      "checks": 164,
+      "meters": 58.4043837971985,
+      "waypoints": 21,
+      "input_events": 17,
+      "frames": 1116
+    },
+    "drain01": {
+      "checks": 21,
+      "meters": 0.0,
+      "waypoints": 0,
+      "input_events": 1,
+      "frames": 0
+    }
+  },
+  "visual_camera_pass": {
+    "checks": 41,
+    "angles": [
+      {
+        "clock": 133.244670000001,
+        "draw": 92,
+        "eye": "(2.1, 1.75, 5.63)",
+        "prim": 226979,
+        "shot": "40-root",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 69,
+        "eye": "(-15.45, 1.75, -7.6)",
+        "prim": 184340,
+        "shot": "41-rear",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 48,
+        "eye": "(-15.2, 5.75, 2.94)",
+        "prim": 123696,
+        "shot": "42-ceiling",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 92,
+        "eye": "(-12.32, 1.76, -3.4)",
+        "prim": 212756,
+        "shot": "43-archive",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 76,
+        "eye": "(-19.55, 1.76, -3.4)",
+        "prim": 191005,
+        "shot": "44-lab",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 68,
+        "eye": "(-1.1, -1.24, -19.58)",
+        "prim": 154830,
+        "shot": "45-underbridge",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 28,
+        "eye": "(-16.0, 1.75, -21.5)",
+        "prim": 120130,
+        "shot": "46-cave",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 69,
+        "eye": "(-19.8, 3.65, -15.3)",
+        "prim": 185131,
+        "shot": "47-ridge",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 65,
+        "eye": "(16.6, 2.85, -23.63)",
+        "prim": 124022,
+        "shot": "48-rare",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 43,
+        "eye": "(-10.34, 1.75, -19.67)",
+        "prim": 149864,
+        "shot": "49-resin-a",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 43,
+        "eye": "(-10.34, 1.75, -19.67)",
+        "prim": 149864,
+        "shot": "50-resin-b",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 157,
+        "eye": "(0.0, 1.668, 9.34)",
+        "prim": 255507,
+        "shot": "51-entry-q1",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 92,
+        "eye": "(-16.91, 1.768, 2.38)",
+        "prim": 190750,
+        "shot": "52-hall-q1",
+        "size": "(1280, 720)"
+      },
+      {
+        "clock": 133.244670000001,
+        "draw": 66,
+        "eye": "(-16.91, 1.768, 2.38)",
+        "prim": 136856,
+        "shot": "52-hall-q0",
+        "size": "(1280, 720)"
+      }
+    ]
+  },
+  "coordinator_web_review": {
+    "baseline-shim": {
+      "marks_ms": {
+        "pm:pack-ready": 5485.39999999851,
+        "pm-menu-rendered": 15708.5,
+        "pm-play-rendered": 33824.199999999255
+      },
+      "amber_files": 0,
+      "genuine_hardware": false
+    },
+    "ordinary-shim": {
+      "marks_ms": {
+        "pm:pack-ready": 4562,
+        "pm-menu-rendered": 19083.60000000149,
+        "pm-play-rendered": 41559.900000002235
+      },
+      "amber_files": 0,
+      "genuine_hardware": false
+    },
+    "survey": {
+      "marks_ms": {
+        "pm:pack-ready": 3988.400000002235,
+        "pm-menu-rendered": 18461.900000002235,
+        "pm-play-rendered": 38168.699999999255,
+        "pm:amber-travel-requested": 58802.60000000149,
+        "pm:amber-pack-mounted": 78053.10000000149,
+        "pm:amber-scene-built": 82822.10000000149,
+        "pm:amber-controls-ready": 93579
+      },
+      "amber_files": 20,
+      "genuine_hardware": false
+    }
+  },
+  "limits": [
+    "No real Android, iPad, discrete desktop GPU or headphones; llvmpipe/SwiftShader only",
+    "Older slots and progression not replayed end-to-end: isolated state set to stage 5 with 8+9 unlocked. NPCs spawned; real AI route, register and saves.",
+    "One hybrid family in full hands-on path. 20 targets mounted, not every possible recipe repeated.",
+    "Single software runs slower, hardware FPS not established.",
+    "One abrupt termination with active sound warned ObjectDB; clean pause/menu and level switches unaffected."
+  ]
+}
