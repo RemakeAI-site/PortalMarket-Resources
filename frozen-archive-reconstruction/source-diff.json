@@ -1,0 +1,214 @@
+{
+  "project.godot": {
+    "bytes": 874,
+    "sha256": "d4938b23189f3b071457283a93744de12b588ce6c076aba4d09d673e23a3c7d1"
+  },
+  "scripts/context_targets.gd": {
+    "bytes": 4709,
+    "sha256": "c9aeecf806680d544e12a5dff1cdf8b6a8d172bebc8720e58d9caaa7aec7dbb2"
+  },
+  "scripts/expedition_frontier.gd": {
+    "bytes": 27697,
+    "sha256": "db131d8b9bb0a7a8c7165824e296b47ad288c57cbed05346ef2a8cba5fc5e128"
+  },
+  "scripts/frozen_atmosphere.gd": {
+    "bytes": 10873,
+    "sha256": "838103dfdbca2ecbb29e103aedb6aa8eac7e2240bd4141891cd1a357b021e21f"
+  },
+  "scripts/frozen_atmosphere_air.bin": {
+    "bytes": 115712,
+    "sha256": "0e2324d3f0ba37422996d63e28a950abd808989c434d83787f2b78936e2e2db7"
+  },
+  "scripts/frozen_atmosphere_dendrite.gdshader": {
+    "bytes": 2576,
+    "sha256": "283469aca33b1e1e0e85fe2e9644bf2afe286249c1122ba66c177e42bac5ad4d"
+  },
+  "scripts/frozen_atmosphere_drift.gdshader": {
+    "bytes": 997,
+    "sha256": "3f676a73562da77873ac0e3234a4bde729aecf9d0b72001a000e60539b6eb9f8"
+  },
+  "scripts/frozen_atmosphere_nacre.gdshader": {
+    "bytes": 8603,
+    "sha256": "2e6cb2e75c989cbd466a3231b234d4a3eec2f89318dfbb710cdec5e7ff75c913"
+  },
+  "scripts/frozen_bank.gd": {
+    "bytes": 11393,
+    "sha256": "e2745cc3ffdbbcc1fec683a015f09ffcc168986c2066a9396bac36b5196a1498"
+  },
+  "scripts/frozen_bank_atlas.res": {
+    "bytes": 905268,
+    "sha256": "0b3bf197a53e28cbff480db43b8a30e81595123ef7a19f503d219f0296b3bb27"
+  },
+  "scripts/frozen_bank_finish.gdshader": {
+    "bytes": 5057,
+    "sha256": "1f1d22c4d4d7d4dfaa90429abef654a09d80efbb1d36802549693d77214640c8"
+  },
+  "scripts/frozen_detail.gd": {
+    "bytes": 2329,
+    "sha256": "e56ac0e48e71db64bfaace2f9104c87e6a76f2ef452614fb2c4661e82573c168"
+  },
+  "scripts/frozen_detail_imprints.gdshader": {
+    "bytes": 933,
+    "sha256": "86592d8f124b529ab4c1c616824f7077f894333feb014e5ff7b80d79e5c63ae6"
+  },
+  "scripts/frozen_detail_surface.gdshader": {
+    "bytes": 1849,
+    "sha256": "90fe0ed266f213a8d017e136ba6ae1ee22d68d97e19713a3b82165f503030995"
+  },
+  "scripts/frozen_detail_survey.res": {
+    "bytes": 511362,
+    "sha256": "e668d6cc348798038a798952bccaf1a837edb596fa0dcc9c5bc66a654e788ee8"
+  },
+  "scripts/frozen_game.gd": {
+    "bytes": 7334,
+    "sha256": "b7914e9e4fb9df1e260c418701e6bb90df08a6d55a4a8cd5a1e001436250f3fc"
+  },
+  "scripts/frozen_game_audio.gd": {
+    "bytes": 5744,
+    "sha256": "b80ea2fcde1c80f1bd6fbd5cc10819f030d06a55ab987514df0c4e8984cee930"
+  },
+  "scripts/frozen_game_cycle.gd": {
+    "bytes": 11002,
+    "sha256": "782f79d2f706ab5622428575835e9ff3fa90acf6701d4942267ce4db82c0ba23"
+  },
+  "scripts/frozen_game_devices.bin": {
+    "bytes": 210238,
+    "sha256": "5ab2d8229582ec05ed63e74f91e5d13cc3d86eb1acc6be932e6863f60435504a"
+  },
+  "scripts/frozen_game_field.gd": {
+    "bytes": 11954,
+    "sha256": "a273496078f9a988d0670d1bd53ee1551e867ea7e0e0beae150a0dd6ac0e2f04"
+  },
+  "scripts/frozen_game_finish.gdshader": {
+    "bytes": 3960,
+    "sha256": "88d5d6faf57ef1aa398e7fb80a63be85742b0202cb01aee79e25239e5802f872"
+  },
+  "scripts/frozen_game_sounds.bin": {
+    "bytes": 949798,
+    "sha256": "874189b4f351966b3b7cdb4f95212ad08d8d603e8435fff8fc903a172cfa388e"
+  },
+  "scripts/frozen_glacier.bin": {
+    "bytes": 879886,
+    "sha256": "9230c2607225b3ecb0a29adc27d12a6ebcba4527a6e97553006cd48ef183fb0d"
+  },
+  "scripts/frozen_glacier.gd": {
+    "bytes": 9537,
+    "sha256": "972ed39ea142387a3203a0b367ceb80574bd3178e94bd5acce72e5ec2b9f695c"
+  },
+  "scripts/frozen_ice.gd": {
+    "bytes": 25472,
+    "sha256": "e274464242b9893224e2f7af0f3475ac453bfca8665e117eebd5532dca8fb397"
+  },
+  "scripts/frozen_ice_forms_0.res": {
+    "bytes": 130800,
+    "sha256": "54e176af0c7f9fe1ea947f634647ca6093a85766ac93396ebd41dfa143927aac"
+  },
+  "scripts/frozen_ice_forms_1.res": {
+    "bytes": 206085,
+    "sha256": "56970222373be9fe237ea7643289a97973d96be3fa3585fa6951efe82f4bcb7c"
+  },
+  "scripts/frozen_ice_forms_2.res": {
+    "bytes": 235004,
+    "sha256": "e38fcb117b062e0b5e8b057d43cacda238f7ffc0e9244af9cf7b8f191db0e5ae"
+  },
+  "scripts/frozen_ice_grain.res": {
+    "bytes": 172028,
+    "sha256": "d7fab868d1ce267d8862ad63d3631648d65707881a3acda23ca14db0a570aa48"
+  },
+  "scripts/frozen_ice_lake.res": {
+    "bytes": 227669,
+    "sha256": "0425a051fa38cc29bec2d6fa62799b441e8113b80642bb66badb2be673734159"
+  },
+  "scripts/frozen_lab.gd": {
+    "bytes": 10105,
+    "sha256": "afa8ce8075304a638c98ab446741fcd443c6da80ded28af79ed2806e4d2dc197"
+  },
+  "scripts/frozen_lab_art.bin": {
+    "bytes": 817606,
+    "sha256": "efeb86f9fe8f736525d9730c260dd1521e0c8a6c5c80507366b9b1913f1dffcc"
+  },
+  "scripts/frozen_materials.gd": {
+    "bytes": 5364,
+    "sha256": "9fdfef654ed127d36ec681f94d2a941dda401f6b516514c50b17f7b063bf2a39"
+  },
+  "scripts/frozen_materials_cast.bin": {
+    "bytes": 147456,
+    "sha256": "5de0e0c6626981b4d45fba29e4e41483dc07f6c4ada83316a06d26b3509c6fc8"
+  },
+  "scripts/frozen_materials_enamel.gdshader": {
+    "bytes": 7189,
+    "sha256": "36d68d58202de241a118c6f6848b282ed656fa60f013237507f2b954d350725e"
+  },
+  "scripts/frozen_materials_geology.res": {
+    "bytes": 27241,
+    "sha256": "2e8db5712abe4fc23bd2e80699158b3613f1658637de40a04607b49f5e7532af"
+  },
+  "scripts/frozen_materials_glass.gdshader": {
+    "bytes": 2442,
+    "sha256": "09868395f35d1e8debd65ab7eb85ba16a22674e55628e117421d74d2ef0d70dc"
+  },
+  "scripts/frozen_materials_stone.gdshader": {
+    "bytes": 2380,
+    "sha256": "07c956eeb8741bb5d8b78a4a1b95ad3469ffaf6682c3a70a06fe7cadf5ce0646"
+  },
+  "scripts/frozen_materials_vault.gdshader": {
+    "bytes": 2713,
+    "sha256": "2671c973dc40dbeadf975889ee0bcb164ea10128a7ff44607013eb9d2ebb9da1"
+  },
+  "scripts/frozen_motion.gd": {
+    "bytes": 19935,
+    "sha256": "0862066b8695533bec56c321ec272fddf3198e40aca4e8d55ef3a6f2ed93c757"
+  },
+  "scripts/frozen_motion_distance.res": {
+    "bytes": 284469,
+    "sha256": "41d9c3a94daa71ac5de8db5bbe285fb53f6616b6068c2ef38b772288ef305557"
+  },
+  "scripts/frozen_motion_rigs.res": {
+    "bytes": 33602,
+    "sha256": "c4a944fc1305da872444c17e78d598fb3312d36d28da7c83e63100453ad57f5e"
+  },
+  "scripts/frozen_station.gd": {
+    "bytes": 3222,
+    "sha256": "5b4626d07369d5c9ce36b14ffc60c2066df19dc29a1751dc7ff6f95e3532ea6a"
+  },
+  "scripts/frozen_station_models.res": {
+    "bytes": 694801,
+    "sha256": "b2b57bc648bea7466fe8cd5fbfe006e0dc1dd06fbdcaea074fa9047f7cd1bd2c"
+  },
+  "scripts/frozen_terrain.gd": {
+    "bytes": 3913,
+    "sha256": "7a0fa4f4f585493824564f3fcf664b048dda7fe259f63874c10675261f4cc372"
+  },
+  "scripts/frozen_terrain.gdshader": {
+    "bytes": 4922,
+    "sha256": "47cc7e7400e4c7aa09b50e1e67708dad2be01c4ee79875c1d0f196248eca1624"
+  },
+  "scripts/frozen_terrain_relief.res": {
+    "bytes": 967414,
+    "sha256": "f79d22c42a036534d964e0b230a00eb928cfd86ff98c8538aaa3b83248c17361"
+  },
+  "scripts/frozen_terrain_snow.bin": {
+    "bytes": 262144,
+    "sha256": "707177b2841c3c1e98f1f059986d124d22b9dfb53137b7a533286a1f47ce4247"
+  },
+  "scripts/frozen_world.gd": {
+    "bytes": 7280,
+    "sha256": "e9ace027f4be6f9d6070ff4df0ad3a11c77f6a2c7eceb01d758ab39795c3d887"
+  },
+  "scripts/main.gd": {
+    "bytes": 17466,
+    "sha256": "ba26e0b2a1114501f9acd9a1c6d08a920c40be619b837933bd24ab62205f9460"
+  },
+  "scripts/recon/mech_5.gd": {
+    "bytes": 4647,
+    "sha256": "d75a313136cfcd7f8f7e28833b03f2b3d314d7038d81401df27d29db1d4a7cdd"
+  },
+  "scripts/world_action_card.gd": {
+    "bytes": 4164,
+    "sha256": "8c2493be05282bd425e2690872d36e1990f33071f0c2711c1ed13c4d5a003cc7"
+  },
+  "scripts/world_perimeter.gd": {
+    "bytes": 22092,
+    "sha256": "a0c2e9c56130736a3ab74e869304850643d3ed08ce5d6d313dfee1dde8f0d14c"
+  }
+}

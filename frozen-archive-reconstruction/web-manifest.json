@@ -1,0 +1,82 @@
+{
+  "version": "2.9.0",
+  "baseline": "aaa8fdc1b819166e0a011b621b7a2fa1c7d880f9",
+  "world_id": 5,
+  "files": {
+    "index.html": "cd3bab550bfbda1119a831f438f87e864ea3e449e8259c46406629e76a11a45f",
+    "pm29-both-patch-d304dedc4948ab4c.bin": "d304dedc4948ab4c916c463d3783e2925e278d8dc462e8147666b8aa2fe6c017",
+    "pm29-etc2-patch-bdb4d236a04b1aec.bin": "bdb4d236a04b1aec46ea61169916fd0d750ef412ed3e4a9c5df1084e48398898",
+    "pm29-frozen-26b54fc620b9d5ed.bin": "26b54fc620b9d5edc280e8c9f20ecdce54c74960e08c9319931eaad87a19ecae",
+    "pm29-frozen-463ba3cdf286c890.bin": "463ba3cdf286c890fe7aec209f43886329ca361f320e491109f9e8df895ae8f0",
+    "pm29-frozen-60f3e5451ae3e7f0.bin": "60f3e5451ae3e7f0421d3c1a279f27899cdd6d62bea225bf13ca18892c8b060d",
+    "pm29-frozen-741ff23a4e521ced.bin": "741ff23a4e521cedf6f576dffd7df8659739259c177c775fdda64e88fe35fb7c",
+    "pm29-frozen-774d5ab558da7329.bin": "774d5ab558da732947a930ad9e76a3f3da3010ef0c0375335b277baeeec2d4f7",
+    "pm29-frozen-8826c84d89d9a351.bin": "8826c84d89d9a35196a4e3c4824afe107f83fed232c67ed5c8340c7a84bae71e",
+    "pm29-frozen-8bc51a155ec41091.bin": "8bc51a155ec41091368c64b7132dc06c86952ee474f235544eee2b05f65f0928",
+    "pm29-frozen-8c05571835882780.bin": "8c0557183588278029d82a958565e3bfcff30f29d71ea73da588bd284ac800ca",
+    "pm29-frozen-90ae623213508a06.bin": "90ae623213508a067198f994b9fdcb5fdabf9b60bff2e30d55b20e44a3a859e1",
+    "pm29-frozen-9ad1f5be6809b1e2.bin": "9ad1f5be6809b1e2e2a22303e66a4140a1bb6a40f9ba6d9b40cab90b6ac4aeab",
+    "pm29-frozen-9e707fc951805ec6.bin": "9e707fc951805ec6e444c02537858b41621f9d2c3114f3b1d3a37beed4b9de34",
+    "pm29-frozen-a1ad1bd0303a1493.bin": "a1ad1bd0303a1493b6e7e2f1772ef5afb0a5de81c54127a3dd53d9981ae7a575",
+    "pm29-frozen-b50eda0660b43fb6.bin": "b50eda0660b43fb632f45ef0c16b1e7ae12f5c190c592830ebfc70026946dd8c",
+    "pm29-frozen-d817095c625b36b5.bin": "d817095c625b36b5735af25147601f3d99b0e0c3f5cd6b6d054b2a72c8d194ed",
+    "pm29-s3tc-patch-7a99e3adf0ba1d82.bin": "7a99e3adf0ba1d82e3b402631262e22e2683afc350991b12683890f09ce74dcd",
+    "portal-loading-frozen-6d51da3d79d70387.js": "6d51da3d79d70387aa5f8e479ad29406a94fe90f22f8f4808308704946441110"
+  },
+  "startup_compressed": {
+    "both": {
+      "before": 22889229,
+      "after": 22927913,
+      "new_patch_only": 38684
+    },
+    "s3tc": {
+      "before": 18356143,
+      "after": 18394245,
+      "new_patch_only": 38102
+    },
+    "etc2": {
+      "before": 17907448,
+      "after": 17945551,
+      "new_patch_only": 38103
+    }
+  },
+  "world_before_compressed": 43314,
+  "world_after_compressed": 7544590,
+  "world_pck_sha256": "4aed3490fc4bc05ff879d019af69b4fa5547e4a8c5080cf07b10177a573f7f2f",
+  "profiles": {
+    "both": {
+      "files": [
+        "alc28-app-both",
+        "common",
+        "s3tc",
+        "etc2",
+        "alc28-index-both",
+        "frozen29-patch-both"
+      ],
+      "size": 20987120,
+      "directory": 20953184
+    },
+    "s3tc": {
+      "files": [
+        "alc28-app-s3tc",
+        "common",
+        "s3tc",
+        "alc28-index-s3tc",
+        "frozen29-patch-s3tc"
+      ],
+      "size": 12765712,
+      "directory": 12733968
+    },
+    "etc2": {
+      "files": [
+        "alc28-app-etc2",
+        "common",
+        "etc2",
+        "alc28-index-etc2",
+        "frozen29-patch-etc2"
+      ],
+      "size": 12765712,
+      "directory": 12733968
+    }
+  }
+}
