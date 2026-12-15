@@ -1,0 +1,262 @@
+{
+  "data/items.json": {
+    "bytes": 62253,
+    "sha256": "def2103e8e2a27058cf6ae0e885dc0a79a90e6006179102c43ecd63acc428997"
+  },
+  "project.godot": {
+    "bytes": 875,
+    "sha256": "a9af98cc10249c734e7ed3fecb6bfc9fb8ec0a2f046179c857fba847c30befaa"
+  },
+  "scripts/art.gd": {
+    "bytes": 10725,
+    "sha256": "512cb5c6681368bcfba84e50ae252d78e6f6503a79f6c90781eddc66477110b4"
+  },
+  "scripts/context_targets.gd": {
+    "bytes": 5085,
+    "sha256": "4aff61cb8b1a40923b8c9b4fda9fcdb72695f0e3dfb7624fa9a40fa40a19bee9"
+  },
+  "scripts/expedition_finds.gd": {
+    "bytes": 29376,
+    "sha256": "3b8e5b45bdc41abfb8223e55df1923cc386c56c5d1f77d70b8ec2b579201af14"
+  },
+  "scripts/expedition_frontier.gd": {
+    "bytes": 31618,
+    "sha256": "424837b1433875d8b68ba4855a16a4e149eab9456d7ffe76ff7117ea3df300b7"
+  },
+  "scripts/main.gd": {
+    "bytes": 21366,
+    "sha256": "e0c027bf57de7aa05ff7fb6c1df6027f1e9982d1a87c747501e5e874b0c81954"
+  },
+  "scripts/recon/mech_7.gd": {
+    "bytes": 4920,
+    "sha256": "d648e5db32a4afb0404baa142055e648322f04a32d23006aec693774d97d436e"
+  },
+  "scripts/sun_atmosphere.gd": {
+    "bytes": 17644,
+    "sha256": "fa6223f0dfe71ea4b0f9b8af4eddfaec103a88e3934f7900dfc5e7f082fe743b"
+  },
+  "scripts/sun_atmosphere_gauze.bin": {
+    "bytes": 129237,
+    "sha256": "e72e00f6baaa7bd036d657a93dc0306597f90fdb94c6c914db27d6468ecea872"
+  },
+  "scripts/sun_atmosphere_passage.bin": {
+    "bytes": 222551,
+    "sha256": "0b9ad46ac2c0684cca08fbcf67936dae48b3c8899e2e31b0268c7769437a1acf"
+  },
+  "scripts/sun_atmosphere_rain.gdshader": {
+    "bytes": 2356,
+    "sha256": "7a657224d4f892b3aa5315643022b1dd2ce1a8837113ed3448a309d10e3e77d2"
+  },
+  "scripts/sun_atmosphere_sounding.gdshader": {
+    "bytes": 7574,
+    "sha256": "da40b026f984dd26e60c46cfb77bd4e17700872a36a87ed83250bccfa3f391f9"
+  },
+  "scripts/sun_audio.gd": {
+    "bytes": 13404,
+    "sha256": "2c6288924a4f83c532e1328f75ef57d0a60ec6cccaf977a74f80404170ef9d90"
+  },
+  "scripts/sun_docks.gd": {
+    "bytes": 4115,
+    "sha256": "265ad69e9618e2c8a51a4037e8e01800c30c643dbdd50d8d9a067c58c2e903a1"
+  },
+  "scripts/sun_docks_salt.gdshader": {
+    "bytes": 3077,
+    "sha256": "b7a5c138ef14d9d48338da0129086061dd9eb584418fae2e17e6d217098a4b00"
+  },
+  "scripts/sun_docks_wharves.res": {
+    "bytes": 1234580,
+    "sha256": "255142a7b85523e7d05cf57b7054f35fa5e9b7c4eb15363d2c84f5d5c26c8b7d"
+  },
+  "scripts/sun_ecology.gd": {
+    "bytes": 13938,
+    "sha256": "122432595dfa78cf2790e67cd4946e754f09b798a78be3fb1b0670dbd18db52b"
+  },
+  "scripts/sun_ecology.gdshader": {
+    "bytes": 5663,
+    "sha256": "168d8978bc27b8546326d8c45216281f545f154dd6ee0606917529454c41c4b9"
+  },
+  "scripts/sun_ecology_motes.gdshader": {
+    "bytes": 1357,
+    "sha256": "6d01f7653497da6a215a54444c25b6e4393b6054881a232abd4528d73686f558"
+  },
+  "scripts/sun_ecology_reef.res": {
+    "bytes": 1294190,
+    "sha256": "09be01a3589f6c96646bcb744ac32e680838c97ed8972e719d2c2d71a686cec6"
+  },
+  "scripts/sun_fishing.gd": {
+    "bytes": 5167,
+    "sha256": "be4375fe436258d9acbc5b67e2eed3be1031abd8c38cad7e84c9bfcb2f9eab25"
+  },
+  "scripts/sun_fishing_rod.gd": {
+    "bytes": 9519,
+    "sha256": "e399cfde9d31d989246e15ce26566c8b8badd2fa581fc5b322e3694e7364a51e"
+  },
+  "scripts/sun_fleet.gd": {
+    "bytes": 11879,
+    "sha256": "dc1acde21aa30882c5b0445190be494d5187ce4bbd7b8091036b00e9f5964f32"
+  },
+  "scripts/sun_fleet_art.bin": {
+    "bytes": 1550315,
+    "sha256": "bdb7c0fe1196a47972dabc7864f3d02f2956a51813e2acb1e613523c297efe96"
+  },
+  "scripts/sun_game.gd": {
+    "bytes": 25409,
+    "sha256": "03f4119f6af5378235a8fa40de362fa797fde63198d9d3a4fa2e327ecd767464"
+  },
+  "scripts/sun_journal.gd": {
+    "bytes": 13783,
+    "sha256": "8ab19d5de7339c426d45aad9d8c52f03cfbac5f9ecee03cf8eb6b1abf107c746"
+  },
+  "scripts/sun_lighthouse.gd": {
+    "bytes": 11456,
+    "sha256": "4144eda520a5b13de6278f6a422b015c78abf6426dea0aca53c182d8f26f7b86"
+  },
+  "scripts/sun_lighthouse_finish.gdshader": {
+    "bytes": 4557,
+    "sha256": "53762211bfb1df46a2b7016f851205a17dd6bf27e546908111dd796745d7f234"
+  },
+  "scripts/sun_lighthouse_optics.res": {
+    "bytes": 1861371,
+    "sha256": "e20388878e9341d6630d3649b325f2ca39dd938f7a8d309869c1779908e8b733"
+  },
+  "scripts/sun_lighthouse_sweep.gdshader": {
+    "bytes": 763,
+    "sha256": "721bf27bccf3a1f51d5841cf4ac86b81d8278d1ec50812e431b3f652887ad19e"
+  },
+  "scripts/sun_materials.gd": {
+    "bytes": 4818,
+    "sha256": "6805ac6f0d360c9209091cae66838d968cced6907920890f12cecdffa29c67de"
+  },
+  "scripts/sun_materials_beach.gdshader": {
+    "bytes": 7803,
+    "sha256": "e5379e1a9bc11e3c784829bf07a9647fc0f983ee525b3aaf65fe0c7f3c430373"
+  },
+  "scripts/sun_materials_cast.bin": {
+    "bytes": 289384,
+    "sha256": "ac0d103a2396137caab0d2c136c57df5f88c04c34fee4ff33a65c556707dcc8e"
+  },
+  "scripts/sun_materials_lens.gdshader": {
+    "bytes": 6261,
+    "sha256": "cf130feaab2cc9828aff07cbefa4a0bd1bececa9fcc602e1615aa5b217e86e18"
+  },
+  "scripts/sun_materials_pier.gdshader": {
+    "bytes": 5720,
+    "sha256": "db4120cdeeba30e6d36cdcc1feac52c69fc6c4a866acc5d97ba4b9918b08025c"
+  },
+  "scripts/sun_materials_quay.gdshader": {
+    "bytes": 6725,
+    "sha256": "2df4b044d3a70248f75cae5380c3ccdc87fc92c5dc7096d8472b1b0de1f7b1b4"
+  },
+  "scripts/sun_materials_relief.gdshaderinc": {
+    "bytes": 2043,
+    "sha256": "f1e7c4e97573eb2cb0685fea3f401c1c6646998ed284498289db7a195f004b36"
+  },
+  "scripts/sun_materials_ship.gdshader": {
+    "bytes": 7602,
+    "sha256": "e951b3481a6048aad5ae6b3399f22e9410ce903b66494ccf92b66a7bba884698"
+  },
+  "scripts/sun_motion.gd": {
+    "bytes": 4737,
+    "sha256": "23a5151fc75128a46cc464583afd09535de34cf7a7bce15a19cfb17493c9e721"
+  },
+  "scripts/sun_motion_gulls.gd": {
+    "bytes": 6369,
+    "sha256": "b6cacdf687dc627c9ff372eea358b682a103ad853ab670b4f088f0978b2425ec"
+  },
+  "scripts/sun_motion_trim.gd": {
+    "bytes": 3512,
+    "sha256": "15368a79579c362d197b07e576c779d7c76c3da1765dd0f084db73cf32d499ff"
+  },
+  "scripts/sun_motion_wings.gdshader": {
+    "bytes": 1370,
+    "sha256": "4a056f2492ce5d0e74b2a97e7ed62ba7fc5f14935e4732f3bd02e3b73a638874"
+  },
+  "scripts/sun_ocean.gd": {
+    "bytes": 13247,
+    "sha256": "76db0273cd42c86e728853cdf2fc38e921dc41ee0e0d8751f1fc0d275a2f7cdb"
+  },
+  "scripts/sun_ocean.gdshader": {
+    "bytes": 8178,
+    "sha256": "497dcb33ff202c21a2115cfca6bf61cfb0773342fb4c890ada602b8ec4595689"
+  },
+  "scripts/sun_ocean_cast.gdshader": {
+    "bytes": 1927,
+    "sha256": "37f26a346fe670d58749159f4b33514b40ba3cc390d38cd7f919b7422f664f62"
+  },
+  "scripts/sun_ocean_chart.bin": {
+    "bytes": 217870,
+    "sha256": "1f950baf6f1594b20dbe070b1b358ec516a227d3c03bb5cf8d0412dd3121bd53"
+  },
+  "scripts/sun_ocean_fathom.bin": {
+    "bytes": 193890,
+    "sha256": "613158b6ddc5a2be0251eb2030e6ad0d49dea51500350a32f23a87c1d8fc6a05"
+  },
+  "scripts/sun_ocean_wake.gdshader": {
+    "bytes": 1767,
+    "sha256": "95ccf6642c3fa095090e50ef978533bd8b7cb7c8ffbb458d549e76fad13aed86"
+  },
+  "scripts/sun_portal.gd": {
+    "bytes": 4083,
+    "sha256": "5d6ea07bba26c599399a27177f8e1686747e6b14908be5540bb43eaa53c47521"
+  },
+  "scripts/sun_salvage.gd": {
+    "bytes": 11210,
+    "sha256": "5f2f2ba2073731434646b65d7fdd912ad8a22e6f854ca484d3601acb8327fd7a"
+  },
+  "scripts/sun_sound_bank.bin": {
+    "bytes": 1185802,
+    "sha256": "618926ff50aa6a0cfcf365c9e31e7cdd30bb9b2b3b4fb9b68aad6a50471e5c0a"
+  },
+  "scripts/sun_terrain.gd": {
+    "bytes": 4341,
+    "sha256": "1e8c1f054523adadc27b5f9020a734874f1fbfb3c6f8864a8d506cbd3e4b116c"
+  },
+  "scripts/sun_terrain.gdshader": {
+    "bytes": 5747,
+    "sha256": "0ce13a455e030dc01640b06673e464c671a58096c39f530005e41559e602598b"
+  },
+  "scripts/sun_terrain_depth.bin": {
+    "bytes": 66024,
+    "sha256": "3fdf644e9c5d68856b16d0205bc9837dfb82bc64a06a2bcfdf885b403dfc01c0"
+  },
+  "scripts/sun_terrain_grit.bin": {
+    "bytes": 262144,
+    "sha256": "811a7abc5cacb80b644888ad396dccfc8ebea69a28720cd54a189c6428f83c57"
+  },
+  "scripts/sun_terrain_karst.res": {
+    "bytes": 1294424,
+    "sha256": "b9f9bfd5fe6fb741b34fc2f66b6d3ba18727777284fd71bc9d0bf09b66749d90"
+  },
+  "scripts/sun_terrain_opus.bin": {
+    "bytes": 196608,
+    "sha256": "80e816194fbb1d7334db1f1a66974befaf79dfaf32dee9c5fda28b06dd044ce4"
+  },
+  "scripts/sun_town.gd": {
+    "bytes": 3931,
+    "sha256": "134f6339cb4ab29e03cb740b59c6e00bb18a9fd5fc212ae886ecf9b07a5a164d"
+  },
+  "scripts/sun_town.gdshader": {
+    "bytes": 4209,
+    "sha256": "e6b3837df7158d87271c2195929eda22ff6cb47829fb4ef219cf645df6965781"
+  },
+  "scripts/sun_town.res": {
+    "bytes": 1350585,
+    "sha256": "36ab69939ff3470c3eba64fcf26c92bc94838c4b3f1b3c1d0a944b134dfd6c07"
+  },
+  "scripts/sun_world.gd": {
+    "bytes": 4613,
+    "sha256": "e619076660ab429e1ba19855b3f1ac365b1521a8b2a9c1036a7772d5f01fd033"
+  },
+  "scripts/ui.gd": {
+    "bytes": 8163,
+    "sha256": "4b774b9e1f5a894d7a6db9c90aaecc141ab108552d1ca49d702c311132877ca2"
+  },
+  "scripts/world_action_card.gd": {
+    "bytes": 4244,
+    "sha256": "4cefd3ff1e3ada58e990277519923cbb4dcf2a59667ec52e0ce2e3948d7cc414"
+  },
+  "scripts/world_perimeter.gd": {
+    "bytes": 22756,
+    "sha256": "ffde9a6aec0ee8fc26e5bbb130544ddc377e38cc6a4887eecf682b907eb26db8"
+  }
+}

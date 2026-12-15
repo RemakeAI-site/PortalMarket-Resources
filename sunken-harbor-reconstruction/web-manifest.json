@@ -1,0 +1,95 @@
+{
+  "version": "2.11.0",
+  "baseline": "688fbdfd2fa217a02763eda64fab7e3589163f5d",
+  "world_id": 7,
+  "fixture": false,
+  "files": {
+    "index.html": "e61084a49dabe791bca0ace7c77d1a08e8c9d0f20e962b5bff61919401ef14e1",
+    "pm211-both-patch-2719e252a6ef5918.bin": "2719e252a6ef59186bef1d23d6b68884d864794e78c7e93d4ae03e1548b59b4b",
+    "pm211-etc2-patch-327607d471bd3f0e.bin": "327607d471bd3f0e58bace4957983be3d8198c50fb27daf771d939073947bd77",
+    "pm211-s3tc-patch-3566b2eb28712223.bin": "3566b2eb287122239748540cea6ef942abbe8d11ef4f1e98ae8edd24b23690a3",
+    "pm211-sunken-02a3491219dc7701.bin": "02a3491219dc77014ae12ce2157c148c74932c123826facd3ba97bbcd7b498ea",
+    "pm211-sunken-2dab63cdacaa935c.bin": "2dab63cdacaa935caa0c8d66b7f0c7ab78c818bf2658b69b53deffd3562f1556",
+    "pm211-sunken-2e9b79af2f06e794.bin": "2e9b79af2f06e7943429afc5862c35a8a4bc5bcd600848ef0edb0729abd5626f",
+    "pm211-sunken-335d0d02bfeb4fd9.bin": "335d0d02bfeb4fd9cd6daf30392e11381a260057634d4e2791f2b945e11993cd",
+    "pm211-sunken-6a1f54cc869d39e5.bin": "6a1f54cc869d39e5056d48f3a59493c233b630ab495be96c79f281632d1e7ec4",
+    "pm211-sunken-78682f745dad1dd3.bin": "78682f745dad1dd3b833f4d0d391724f64486127aeec230183da82b233c79841",
+    "pm211-sunken-81fe4e07e98aba75.bin": "81fe4e07e98aba75479d217c754f90f166eab3c4e286b6928da3caed43ed82f7",
+    "pm211-sunken-87d81e3612aed228.bin": "87d81e3612aed2287cd8a1e80a755f93990fcd285ccbaff7ab1d4e14e567a5de",
+    "pm211-sunken-90af08e505a3f14b.bin": "90af08e505a3f14b88b16ddd264f3917d619161c671350aaee053cafdb48c3c3",
+    "pm211-sunken-9265bb5d5594f227.bin": "9265bb5d5594f227adfe963a04211d0a559781663a4e2b53e941bc4c6dfe9681",
+    "pm211-sunken-93840c79b7f73dbc.bin": "93840c79b7f73dbc9cb7710a90508eae40022544bfaabc9a7bc39cc868def741",
+    "pm211-sunken-94f51bf0a8219d3e.bin": "94f51bf0a8219d3e060215ee4e811013bfa10371c5833f42a1e4f187ff54e9dd",
+    "pm211-sunken-a540dea7c02914dc.bin": "a540dea7c02914dc8b006512fe615079623cd285e6c1551e094524cbd5395032",
+    "pm211-sunken-a6f00f6afdb90e23.bin": "a6f00f6afdb90e231814c72c6c33c96fe1d790ebb9e0c3f81082bdf645161662",
+    "pm211-sunken-adcb622153fbb5dd.bin": "adcb622153fbb5ddaff644c3f8e830145be239f614bd5b4d2414564fb0936c1e",
+    "pm211-sunken-b1387f63a895f068.bin": "b1387f63a895f068737cb2dfd02df7a268dad7979526a30f754fda4564da6b42",
+    "pm211-sunken-c6c0f4773f4942b4.bin": "c6c0f4773f4942b48471fe08698a0b065ea7731e1a25a33b1c753754702143ca",
+    "pm211-sunken-d33ade277b114887.bin": "d33ade277b114887bd809ba4b86328557cce9ea279403ba877db3e66219c0c19",
+    "pm211-sunken-db1d01a85b650bca.bin": "db1d01a85b650bcafc7fe9826eb56b9885ac25209c6130d788ed8244cfa48126",
+    "pm211-sunken-fb904df473f5ed4f.bin": "fb904df473f5ed4f6808e542129032205971ffa93972c8174545096563f937eb",
+    "portal-loading-sunken-cc438eac2bfa7e8b.js": "cc438eac2bfa7e8b4d906ed2a40a9de1c48b51b8ee84fbee863534a3b332b3a3"
+  },
+  "startup_compressed": {
+    "both": {
+      "before": 22985342,
+      "after": 23050980,
+      "new_patch_only": 65638
+    },
+    "s3tc": {
+      "before": 18451152,
+      "after": 18516202,
+      "new_patch_only": 65050
+    },
+    "etc2": {
+      "before": 18002451,
+      "after": 18067501,
+      "new_patch_only": 65050
+    }
+  },
+  "world_before_compressed": 50013,
+  "world_after_compressed": 10956559,
+  "world_pck_sha256": "92a7d31cb6c979669ac2e1edd039b769ce87bdf5eacaa1791511cb73e597bd8a",
+  "profiles": {
+    "both": {
+      "files": [
+        "alc28-app-both",
+        "common",
+        "s3tc",
+        "etc2",
+        "alc28-index-both",
+        "frozen29-patch-both",
+        "copper210-patch-both",
+        "sunken211-patch-both"
+      ],
+      "size": 21418400,
+      "directory": 21384544
+    },
+    "s3tc": {
+      "files": [
+        "alc28-app-s3tc",
+        "common",
+        "s3tc",
+        "alc28-index-s3tc",
+        "frozen29-patch-s3tc",
+        "copper210-patch-s3tc",
+        "sunken211-patch-s3tc"
+      ],
+      "size": 13192608,
+      "directory": 13160944
+    },
+    "etc2": {
+      "files": [
+        "alc28-app-etc2",
+        "common",
+        "etc2",
+        "alc28-index-etc2",
+        "frozen29-patch-etc2",
+        "copper210-patch-etc2",
+        "sunken211-patch-etc2"
+      ],
+      "size": 13192608,
+      "directory": 13160944
+    }
+  }
+}
